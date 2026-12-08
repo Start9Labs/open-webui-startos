@@ -8,6 +8,7 @@ export const current = VersionInfo.of({
 **Before updating**
 
 - Back up Open WebUI first. This release changes the database, and the first start after updating converts it.
+- If you need a copy of an existing Open WebUI API key, get it from Settings → Account and store it securely. Existing keys still work after updating, but Open WebUI shows a full key only when you create it.
 
 **Features**
 
@@ -20,7 +21,6 @@ export const current = VersionInfo.of({
 **Changes**
 
 - The built-in document reader no longer accepts old .doc and .ppt files. Save them as .docx and .pptx before uploading.
-- New API keys are shown only once, when you generate them. Existing keys keep working.
 - External Tool Servers are now called Connectors.
 - The Her theme is removed; browsers that used it switch to System.
 
@@ -34,6 +34,7 @@ export const current = VersionInfo.of({
 **Antes de actualizar**
 
 - Haga primero una copia de seguridad de Open WebUI. Esta versión modifica la base de datos, y el primer inicio tras la actualización la convierte.
+- Si necesita una copia de una clave de API de Open WebUI existente, cópiela desde Configuración → Cuenta y guárdela en un lugar seguro. Las claves existentes siguen funcionando tras la actualización, pero Open WebUI solo muestra una clave completa al crearla.
 
 **Novedades**
 
@@ -46,7 +47,6 @@ export const current = VersionInfo.of({
 **Cambios**
 
 - El lector de documentos integrado ya no acepta archivos .doc y .ppt antiguos. Guárdelos como .docx y .pptx antes de subirlos.
-- Las nuevas claves de API se muestran solo una vez, al generarlas. Las claves existentes siguen funcionando.
 - Los servidores de herramientas externos ahora se llaman Conectores.
 - Se elimina el tema Her; los navegadores que lo usaban pasan a Sistema.
 
@@ -60,6 +60,7 @@ export const current = VersionInfo.of({
 **Vor dem Update**
 
 - Sichern Sie Open WebUI zuerst. Diese Version ändert die Datenbank, und der erste Start nach dem Update wandelt sie um.
+- Wenn Sie eine Kopie eines vorhandenen Open-WebUI-API-Schlüssels benötigen, kopieren Sie ihn aus Einstellungen → Konto und bewahren Sie ihn sicher auf. Bestehende Schlüssel funktionieren nach dem Update weiter, aber Open WebUI zeigt einen Schlüssel nur beim Erstellen vollständig an.
 
 **Neuerungen**
 
@@ -72,7 +73,6 @@ export const current = VersionInfo.of({
 **Änderungen**
 
 - Der eingebaute Dokumentleser akzeptiert keine alten .doc- und .ppt-Dateien mehr. Speichern Sie sie vor dem Hochladen als .docx und .pptx.
-- Neue API-Schlüssel werden nur einmal angezeigt, beim Erzeugen. Bestehende Schlüssel funktionieren weiter.
 - Externe Tool-Server heißen jetzt Konnektoren.
 - Das Her-Design entfällt; Browser, die es nutzten, wechseln zu System.
 
@@ -86,6 +86,7 @@ export const current = VersionInfo.of({
 **Przed aktualizacją**
 
 - Najpierw wykonaj kopię zapasową Open WebUI. To wydanie zmienia bazę danych, a pierwsze uruchomienie po aktualizacji ją konwertuje.
+- Jeśli potrzebujesz kopii istniejącego klucza API Open WebUI, skopiuj go z sekcji Ustawienia → Konto i zachowaj w bezpiecznym miejscu. Istniejące klucze nadal działają po aktualizacji, ale Open WebUI pokazuje pełny klucz tylko podczas jego tworzenia.
 
 **Nowości**
 
@@ -98,7 +99,6 @@ export const current = VersionInfo.of({
 **Zmiany**
 
 - Wbudowany czytnik dokumentów nie przyjmuje już starych plików .doc i .ppt. Przed przesłaniem zapisz je jako .docx i .pptx.
-- Nowe klucze API są wyświetlane tylko raz, przy generowaniu. Istniejące klucze nadal działają.
 - Zewnętrzne serwery narzędzi nazywają się teraz Konektorami.
 - Motyw Her został usunięty; przeglądarki, które go używały, przechodzą na Systemowy.
 
@@ -112,6 +112,7 @@ export const current = VersionInfo.of({
 **Avant la mise à jour**
 
 - Sauvegardez d'abord Open WebUI. Cette version modifie la base de données, et le premier démarrage après la mise à jour la convertit.
+- Si vous avez besoin d’une copie d’une clé d’API Open WebUI existante, récupérez-la dans Paramètres → Compte et conservez-la en lieu sûr. Les clés existantes restent valides après la mise à jour, mais Open WebUI n’affiche une clé en entier qu’à sa création.
 
 **Nouveautés**
 
@@ -124,7 +125,6 @@ export const current = VersionInfo.of({
 **Changements**
 
 - Le lecteur de documents intégré n'accepte plus les anciens fichiers .doc et .ppt. Enregistrez-les en .docx et .pptx avant de les téléverser.
-- Les nouvelles clés d'API ne s'affichent qu'une fois, à leur création. Les clés existantes continuent de fonctionner.
 - Les serveurs d'outils externes s'appellent désormais Connecteurs.
 - Le thème Her est supprimé ; les navigateurs qui l'utilisaient passent à Système.
 

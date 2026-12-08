@@ -112,7 +112,7 @@ export const current = VersionInfo.of({
 **Avant la mise à jour**
 
 - Sauvegardez d'abord Open WebUI. Cette version modifie la base de données, et le premier démarrage après la mise à jour la convertit.
-- Si vous avez besoin d’une copie d’une clé d’API Open WebUI existante, récupérez-la dans Paramètres → Compte et conservez-la en lieu sûr. Les clés existantes restent valides après la mise à jour, mais Open WebUI n’affiche une clé en entier qu’à sa création.
+- Si vous avez besoin d'une copie d'une clé d'API Open WebUI existante, récupérez-la dans Paramètres → Compte et conservez-la en lieu sûr. Les clés existantes restent valides après la mise à jour, mais Open WebUI n'affiche une clé en entier qu'à sa création.
 
 **Nouveautés**
 

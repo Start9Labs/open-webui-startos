@@ -1,128 +1,138 @@
 import { VersionInfo, IMPOSSIBLE } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.13.5:0',
+  version: '0.14.0:0',
   releaseNotes: {
-    en_US: `Updated Open WebUI to 0.13.5.
+    en_US: `Updated Open WebUI to 0.14.0.
 
 **Before updating**
 
-- Back up Open WebUI first. The first start after updating converts your existing chat history to a new format, which can take a while on a large history; the web interface becomes ready once it finishes.
+- Back up Open WebUI first. This release changes the database, and the first start after updating converts it.
+- If you need a copy of an existing Open WebUI API key, get it from Settings → Account and store it securely. Existing keys still work after updating, but Open WebUI shows a full key only when you create it.
 
 **Features**
 
-- Automatic model selection: a router in the model picker sends each question to the model suited to it
-- Citations open beside the answer, with jumps to the cited PDF page
-- Sending messages in long chats is much faster
-- Video generation with ComfyUI
-- Folder workspaces, with project instructions read from \`AGENTS.md\` or \`CLAUDE.md\`
+- Teams: share project folders, models and knowledge bases with a team
+- Programmable automations with schedules, expiry dates and webhook triggers
+- Two-way calendar sync with iCloud, Fastmail or Nextcloud, plus calendar subscriptions and publishing
+- Tasks in project folders, and a My Tasks view across projects
+- Citations jump to the exact paragraph the model cited
 
 **Changes**
 
-- Arena model selection becomes random routers. If you used the built-in Arena, recreate it as a random router.
-- Terminals are now called Machines.
+- The built-in document reader no longer accepts old .doc and .ppt files. Save them as .docx and .pptx before uploading.
+- External Tool Servers are now called Connectors.
+- The Her theme is removed; browsers that used it switch to System.
 
 **Security**
 
-- Includes upstream security fixes; upstream urges prompt updating.
+- Includes upstream security fixes; upstream strongly recommends updating.
 
-[Full release notes](https://github.com/open-webui/open-webui/releases/tag/v0.13.5)`,
-    es_ES: `Open WebUI actualizado a 0.13.5.
+[Full release notes](https://github.com/open-webui/open-webui/releases/tag/v0.14.0)`,
+    es_ES: `Open WebUI actualizado a 0.14.0.
 
 **Antes de actualizar**
 
-- Haga primero una copia de seguridad de Open WebUI. El primer inicio tras la actualización convierte su historial de chats existente a un nuevo formato, lo que puede tardar con un historial grande; la interfaz web estará lista cuando termine.
+- Haga primero una copia de seguridad de Open WebUI. Esta versión modifica la base de datos, y el primer inicio tras la actualización la convierte.
+- Si necesita una copia de una clave de API de Open WebUI existente, cópiela desde Configuración → Cuenta y guárdela en un lugar seguro. Las claves existentes siguen funcionando tras la actualización, pero Open WebUI solo muestra una clave completa al crearla.
 
 **Novedades**
 
-- Selección automática de modelo: un enrutador en el selector de modelos envía cada pregunta al modelo adecuado
-- Las citas se abren junto a la respuesta, con saltos a la página citada del PDF
-- Enviar mensajes en chats largos es mucho más rápido
-- Generación de vídeo con ComfyUI
-- Espacios de trabajo por carpeta, con instrucciones del proyecto leídas de \`AGENTS.md\` o \`CLAUDE.md\`
+- Equipos: comparta carpetas de proyecto, modelos y bases de conocimiento con un equipo
+- Automatizaciones programables con horarios, fechas de caducidad y activadores por webhook
+- Sincronización bidireccional de calendarios con iCloud, Fastmail o Nextcloud, además de suscripciones y publicación de calendarios
+- Tareas en carpetas de proyecto y una vista Mis tareas entre proyectos
+- Las citas llevan al párrafo exacto que citó el modelo
 
 **Cambios**
 
-- La selección de modelos Arena pasa a ser enrutadores aleatorios. Si usaba el Arena integrado, vuelva a crearlo como enrutador aleatorio.
-- Los terminales ahora se llaman Máquinas.
+- El lector de documentos integrado ya no acepta archivos .doc y .ppt antiguos. Guárdelos como .docx y .pptx antes de subirlos.
+- Los servidores de herramientas externos ahora se llaman Conectores.
+- Se elimina el tema Her; los navegadores que lo usaban pasan a Sistema.
 
 **Seguridad**
 
-- Incluye correcciones de seguridad de upstream; upstream recomienda actualizar cuanto antes.
+- Incluye correcciones de seguridad de upstream; upstream recomienda encarecidamente actualizar.
 
-[Notas completas de la versión](https://github.com/open-webui/open-webui/releases/tag/v0.13.5)`,
-    de_DE: `Open WebUI auf 0.13.5 aktualisiert.
+[Notas completas de la versión](https://github.com/open-webui/open-webui/releases/tag/v0.14.0)`,
+    de_DE: `Open WebUI auf 0.14.0 aktualisiert.
 
 **Vor dem Update**
 
-- Sichern Sie Open WebUI zuerst. Der erste Start nach dem Update wandelt Ihren bestehenden Chatverlauf in ein neues Format um, was bei einem großen Verlauf eine Weile dauern kann; die Weboberfläche ist bereit, sobald dies abgeschlossen ist.
+- Sichern Sie Open WebUI zuerst. Diese Version ändert die Datenbank, und der erste Start nach dem Update wandelt sie um.
+- Wenn Sie eine Kopie eines vorhandenen Open-WebUI-API-Schlüssels benötigen, kopieren Sie ihn aus Einstellungen → Konto und bewahren Sie ihn sicher auf. Bestehende Schlüssel funktionieren nach dem Update weiter, aber Open WebUI zeigt einen Schlüssel nur beim Erstellen vollständig an.
 
 **Neuerungen**
 
-- Automatische Modellauswahl: Ein Router in der Modellauswahl leitet jede Frage an das passende Modell weiter
-- Quellenangaben öffnen sich neben der Antwort, mit Sprung zur zitierten PDF-Seite
-- Nachrichten in langen Chats werden deutlich schneller gesendet
-- Videoerzeugung mit ComfyUI
-- Ordner-Arbeitsbereiche, mit Projektanweisungen aus \`AGENTS.md\` oder \`CLAUDE.md\`
+- Teams: Projektordner, Modelle und Wissensdatenbanken mit einem Team teilen
+- Programmierbare Automatisierungen mit Zeitplänen, Ablaufdaten und Webhook-Auslösern
+- Zwei-Wege-Kalendersynchronisierung mit iCloud, Fastmail oder Nextcloud, dazu Kalenderabonnements und -veröffentlichung
+- Aufgaben in Projektordnern und eine Ansicht „Meine Aufgaben“ über alle Projekte
+- Quellenangaben springen zum genauen Absatz, den das Modell zitiert hat
 
 **Änderungen**
 
-- Die Arena-Modellauswahl wird zu zufälligen Routern. Wenn Sie die eingebaute Arena genutzt haben, legen Sie sie als zufälligen Router neu an.
-- Terminals heißen jetzt Maschinen.
+- Der eingebaute Dokumentleser akzeptiert keine alten .doc- und .ppt-Dateien mehr. Speichern Sie sie vor dem Hochladen als .docx und .pptx.
+- Externe Tool-Server heißen jetzt Konnektoren.
+- Das Her-Design entfällt; Browser, die es nutzten, wechseln zu System.
 
 **Sicherheit**
 
-- Enthält Sicherheitskorrekturen von Upstream; Upstream rät zu einem zeitnahen Update.
+- Enthält Sicherheitskorrekturen von Upstream; Upstream empfiehlt dringend ein Update.
 
-[Vollständige Versionshinweise](https://github.com/open-webui/open-webui/releases/tag/v0.13.5)`,
-    pl_PL: `Zaktualizowano Open WebUI do 0.13.5.
+[Vollständige Versionshinweise](https://github.com/open-webui/open-webui/releases/tag/v0.14.0)`,
+    pl_PL: `Zaktualizowano Open WebUI do 0.14.0.
 
 **Przed aktualizacją**
 
-- Najpierw wykonaj kopię zapasową Open WebUI. Pierwsze uruchomienie po aktualizacji konwertuje istniejącą historię czatów do nowego formatu, co przy dużej historii może potrwać; interfejs WWW będzie gotowy po zakończeniu.
+- Najpierw wykonaj kopię zapasową Open WebUI. To wydanie zmienia bazę danych, a pierwsze uruchomienie po aktualizacji ją konwertuje.
+- Jeśli potrzebujesz kopii istniejącego klucza API Open WebUI, skopiuj go z sekcji Ustawienia → Konto i zachowaj w bezpiecznym miejscu. Istniejące klucze nadal działają po aktualizacji, ale Open WebUI pokazuje pełny klucz tylko podczas jego tworzenia.
 
 **Nowości**
 
-- Automatyczny wybór modelu: router w selektorze modeli kieruje każde pytanie do odpowiedniego modelu
-- Cytaty otwierają się obok odpowiedzi, z przejściem do cytowanej strony PDF
-- Wysyłanie wiadomości w długich czatach jest znacznie szybsze
-- Generowanie wideo za pomocą ComfyUI
-- Obszary robocze folderów, z instrukcjami projektu odczytywanymi z \`AGENTS.md\` lub \`CLAUDE.md\`
+- Zespoły: udostępniaj zespołowi foldery projektów, modele i bazy wiedzy
+- Programowalne automatyzacje z harmonogramami, datami wygaśnięcia i wyzwalaczami webhook
+- Dwukierunkowa synchronizacja kalendarzy z iCloud, Fastmail lub Nextcloud, a także subskrypcje i publikowanie kalendarzy
+- Zadania w folderach projektów oraz widok Moje zadania obejmujący wszystkie projekty
+- Cytaty prowadzą do dokładnego akapitu cytowanego przez model
 
 **Zmiany**
 
-- Wybór modeli Arena staje się losowymi routerami. Jeśli korzystałeś z wbudowanej Areny, utwórz ją ponownie jako losowy router.
-- Terminale nazywają się teraz Maszynami.
+- Wbudowany czytnik dokumentów nie przyjmuje już starych plików .doc i .ppt. Przed przesłaniem zapisz je jako .docx i .pptx.
+- Zewnętrzne serwery narzędzi nazywają się teraz Konektorami.
+- Motyw Her został usunięty; przeglądarki, które go używały, przechodzą na Systemowy.
 
 **Bezpieczeństwo**
 
-- Zawiera poprawki bezpieczeństwa z upstreamu; upstream zaleca szybką aktualizację.
+- Zawiera poprawki bezpieczeństwa z upstreamu; upstream zdecydowanie zaleca aktualizację.
 
-[Pełne informacje o wydaniu](https://github.com/open-webui/open-webui/releases/tag/v0.13.5)`,
-    fr_FR: `Open WebUI mis à jour vers 0.13.5.
+[Pełne informacje o wydaniu](https://github.com/open-webui/open-webui/releases/tag/v0.14.0)`,
+    fr_FR: `Open WebUI mis à jour vers 0.14.0.
 
 **Avant la mise à jour**
 
-- Sauvegardez d'abord Open WebUI. Le premier démarrage après la mise à jour convertit votre historique de discussions existant vers un nouveau format, ce qui peut prendre du temps pour un historique volumineux ; l'interface web est prête une fois la conversion terminée.
+- Sauvegardez d'abord Open WebUI. Cette version modifie la base de données, et le premier démarrage après la mise à jour la convertit.
+- Si vous avez besoin d'une copie d'une clé d'API Open WebUI existante, récupérez-la dans Paramètres → Compte et conservez-la en lieu sûr. Les clés existantes restent valides après la mise à jour, mais Open WebUI n'affiche une clé en entier qu'à sa création.
 
 **Nouveautés**
 
-- Sélection automatique du modèle : un routeur dans le sélecteur de modèles envoie chaque question au modèle adapté
-- Les citations s'ouvrent à côté de la réponse, avec accès direct à la page PDF citée
-- L'envoi de messages dans les longues discussions est beaucoup plus rapide
-- Génération de vidéos avec ComfyUI
-- Espaces de travail par dossier, avec des instructions de projet lues depuis \`AGENTS.md\` ou \`CLAUDE.md\`
+- Équipes : partagez des dossiers de projet, des modèles et des bases de connaissances avec une équipe
+- Automatisations programmables avec horaires, dates d'expiration et déclencheurs webhook
+- Synchronisation bidirectionnelle des calendriers avec iCloud, Fastmail ou Nextcloud, ainsi que l'abonnement et la publication de calendriers
+- Tâches dans les dossiers de projet, et une vue Mes tâches couvrant tous les projets
+- Les citations mènent au paragraphe exact cité par le modèle
 
 **Changements**
 
-- La sélection de modèles Arena devient des routeurs aléatoires. Si vous utilisiez l'Arena intégrée, recréez-la en tant que routeur aléatoire.
-- Les terminaux s'appellent désormais Machines.
+- Le lecteur de documents intégré n'accepte plus les anciens fichiers .doc et .ppt. Enregistrez-les en .docx et .pptx avant de les téléverser.
+- Les serveurs d'outils externes s'appellent désormais Connecteurs.
+- Le thème Her est supprimé ; les navigateurs qui l'utilisaient passent à Système.
 
 **Sécurité**
 
-- Inclut des correctifs de sécurité en amont ; l'amont recommande de mettre à jour rapidement.
+- Inclut des correctifs de sécurité en amont ; l'amont recommande vivement de mettre à jour.
 
-[Notes de version complètes](https://github.com/open-webui/open-webui/releases/tag/v0.13.5)`,
+[Notes de version complètes](https://github.com/open-webui/open-webui/releases/tag/v0.14.0)`,
   },
   migrations: {
     up: async ({ effects }) => {},

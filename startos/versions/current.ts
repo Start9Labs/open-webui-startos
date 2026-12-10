@@ -23,6 +23,7 @@ export const current = VersionInfo.of({
 - The built-in document reader no longer accepts old .doc and .ppt files. Save them as .docx and .pptx before uploading.
 - External Tool Servers are now called Connectors.
 - The Her theme is removed; browsers that used it switch to System.
+- Backups skip copying Open WebUI's model and speech caches. Copies already on a backup target stay there. A restore recovers bundled models; other models need to be downloaded again.
 
 **Security**
 
@@ -49,6 +50,7 @@ export const current = VersionInfo.of({
 - El lector de documentos integrado ya no acepta archivos .doc y .ppt antiguos. Guárdelos como .docx y .pptx antes de subirlos.
 - Los servidores de herramientas externos ahora se llaman Conectores.
 - Se elimina el tema Her; los navegadores que lo usaban pasan a Sistema.
+- Las copias de seguridad omiten las cachés de modelos y voz de Open WebUI. Las copias de caché que ya estén en el destino se conservan. Al restaurar, se recuperan los modelos incluidos; los demás deben descargarse de nuevo.
 
 **Seguridad**
 
@@ -75,6 +77,7 @@ export const current = VersionInfo.of({
 - Der eingebaute Dokumentleser akzeptiert keine alten .doc- und .ppt-Dateien mehr. Speichern Sie sie vor dem Hochladen als .docx und .pptx.
 - Externe Tool-Server heißen jetzt Konnektoren.
 - Das Her-Design entfällt; Browser, die es nutzten, wechseln zu System.
+- Backups kopieren die Modell- und Sprachcaches von Open WebUI nicht mehr. Bereits am Sicherungsziel vorhandene Kopien bleiben erhalten. Nach der Wiederherstellung stehen die mitgelieferten Modelle wieder zur Verfügung; andere Modelle müssen erneut heruntergeladen werden.
 
 **Sicherheit**
 
@@ -101,6 +104,7 @@ export const current = VersionInfo.of({
 - Wbudowany czytnik dokumentów nie przyjmuje już starych plików .doc i .ppt. Przed przesłaniem zapisz je jako .docx i .pptx.
 - Zewnętrzne serwery narzędzi nazywają się teraz Konektorami.
 - Motyw Her został usunięty; przeglądarki, które go używały, przechodzą na Systemowy.
+- Kopie zapasowe pomijają pamięć podręczną modeli i tymczasowe pliki audio Open WebUI. Istniejące kopie tych danych pozostają w lokalizacji docelowej. Podczas przywracania odzyskiwane są dołączone modele; pozostałe trzeba pobrać ponownie.
 
 **Bezpieczeństwo**
 
@@ -127,6 +131,7 @@ export const current = VersionInfo.of({
 - Le lecteur de documents intégré n'accepte plus les anciens fichiers .doc et .ppt. Enregistrez-les en .docx et .pptx avant de les téléverser.
 - Les serveurs d'outils externes s'appellent désormais Connecteurs.
 - Le thème Her est supprimé ; les navigateurs qui l'utilisaient passent à Système.
+- Les sauvegardes ne copient plus les caches de modèles et de voix d'Open WebUI. Les copies déjà présentes sur le support de sauvegarde sont conservées. La restauration récupère les modèles fournis ; les autres doivent être téléchargés à nouveau.
 
 **Sécurité**
 

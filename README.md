@@ -209,11 +209,11 @@ The two minutes of grace covers the model load. A failure after that is the app 
 
 ## Backups and Restore
 
-Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` — except the `<package>-public` directories under `startos`, where other services' published credentials are mounted. No dump step.
+Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` — except the `<package>-public` directories under `startos`, where other services' published credentials are mounted, and the model and speech caches under `cache/`. No dump step.
 
-- **Included:** `webui.db` with every account, chat, and setting; uploaded documents and the vector store; the model cache; and `store.json` with the session secret and the ownership records.
-- **Size:** the model cache alone is a few hundred megabytes, and grows with each model Open WebUI downloads.
-- **Restore:** complete, and sessions survive because the secret does. Backend addresses are re-resolved on the first start, so a backend that now sits on a different port is repaired rather than left broken.
+- **Included:** `webui.db` with every account, chat, and setting; uploaded documents and the vector store; and `store.json` with the session secret and the ownership records.
+- **Skipped during backup and restore:** the embedding and Whisper model caches, the tiktoken cache, and temporary speech and transcription files. Backing up again to the same target does not remove copies already on that target.
+- **Restore:** init copies the bundled models back from the image; other models need access to their download sources. Sessions survive because the secret does. Backend addresses are re-resolved on the first start, so a backend that now sits on a different port is repaired rather than left broken.
 
 ## Limitations and Differences
 

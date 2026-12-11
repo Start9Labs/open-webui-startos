@@ -1,4 +1,4 @@
-FROM node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS node
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS node
 FROM ghcr.io/open-webui/open-webui:0.14.0@sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10
 
 # Patch Python Playwright's bundled executable, not system or frontend Node.
@@ -25,7 +25,7 @@ PY
 # Plugin requirements use this interpreter's pip, including its vendored certifi.
 # Bootstrap through system trust without pip's stale vendored roots.
 RUN /usr/local/bin/python -m pip --isolated install --no-cache-dir --upgrade \
-    --use-deprecated=legacy-certs --cert /etc/ssl/certs/ca-certificates.crt 'pip==26.3'
+    --use-deprecated=legacy-certs --cert /etc/ssl/certs/ca-certificates.crt 'pip==26.3.1'
 
 RUN /usr/local/bin/python - <<'PY'
 import hashlib

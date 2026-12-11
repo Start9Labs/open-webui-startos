@@ -5,8 +5,18 @@ import { sdk } from './sdk'
 
 export const uiPort = 8080
 
+/** Persisted dependency URLs keep the bridge IP spelling across SDK updates. */
+export async function toStoredBridgeAddress(
+  effects: T.Effects,
+  address: string | null,
+): Promise<string | null> {
+  if (address === null) return null
+  const port = address.slice(address.lastIndexOf(':') + 1)
+  return `${await sdk.getOsIp(effects)}:${port}`
+}
+
 export const mainMounts = sdk.Mounts.of().mountVolume({
-  volumeId: 'open-webui',
+  volume: sdk.volumes['open-webui'],
   subpath: null,
   mountpoint: '/app/backend/data',
   readonly: false,
@@ -18,7 +28,7 @@ export const mainMounts = sdk.Mounts.of().mountVolume({
  * seeding that onto the volume needs both copies visible at once.
  */
 export const seedMounts = sdk.Mounts.of().mountVolume({
-  volumeId: 'open-webui',
+  volume: sdk.volumes['open-webui'],
   subpath: null,
   mountpoint: '/mnt/data',
   readonly: false,

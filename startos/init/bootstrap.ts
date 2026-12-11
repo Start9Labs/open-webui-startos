@@ -58,11 +58,12 @@ export const bootstrap = sdk.setupOnInit(async (effects, kind, progress) => {
         // uvicorn binds the socket before the FastAPI app finishes lifespan
         // startup; /health flips only when the app is actually serving, which
         // is also when the schema and the config rows are in place.
-        fn: () =>
+        fn: (signal) =>
           sdk.healthCheck.checkWebUrl(
             effects,
             `http://localhost:${uiPort}/health`,
             {
+              signal,
               successMessage: i18n('The web interface is ready'),
               errorMessage: i18n('The web interface is not ready'),
             },

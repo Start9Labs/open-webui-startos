@@ -9,6 +9,7 @@ import {
 } from './backends'
 import { storeJson } from './fileModels/store.json'
 import { sdk } from './sdk'
+import { toStoredBridgeAddress } from './utils'
 import {
   adminExists,
   ConfigMap,
@@ -57,15 +58,16 @@ export async function resolveManagedContext(
   effects: T.Effects,
   mode: 'const' | 'once',
 ): Promise<ManagedContext> {
+  const bridgeAddress = await sdk.host
+    .getBridgeAddress(effects, {
+      packageId: SEARXNG_PACKAGE_ID,
+      hostId: searxngHostId,
+      internalPort: searxngUiPort,
+      ssl: false,
+    })
+    [mode]()
   return {
-    searxng: await sdk.host
-      .getBridgeAddress(effects, {
-        packageId: SEARXNG_PACKAGE_ID,
-        hostId: searxngHostId,
-        internalPort: searxngUiPort,
-        ssl: false,
-      })
-      [mode](),
+    searxng: await toStoredBridgeAddress(effects, bridgeAddress),
     searxngKey: await readPublicApiKey(effects, SEARXNG_PACKAGE_ID, mode),
   }
 }

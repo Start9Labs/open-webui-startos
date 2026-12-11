@@ -1,4 +1,13 @@
 {
   "extends": "@start9labs/start-sdk/tsconfig.base.json",
-  "include": ["startos/**/*.ts", "node_modules/**/startos"]
+  "include": ["startos/**/*.ts", "node_modules/**/startos"],
+  // ncc only emits TypeScript in node_modules from configured roots.
+  "files": [
+    "node_modules/maple-proxy-startos/startos/utils.ts",
+    "node_modules/strata-startos/startos/utils.ts"
+  ],
+  "exclude": [
+    "node_modules/maple-proxy-startos",
+    "node_modules/strata-startos"
+  ]
 }

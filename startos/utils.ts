@@ -49,6 +49,7 @@ export const daemonEnv = (WEBUI_SECRET_KEY: string) => ({
   ENABLE_VERSION_UPDATE_CHECK: 'false',
   ENABLE_ADMIN_ANALYTICS: 'false',
   WEBUI_SESSION_COOKIE_SECURE: 'true',
+  ENABLE_RUNTIMES: 'false',
 })
 
 /** The caller must check `adminExists` before running account recovery. */
@@ -66,8 +67,14 @@ from contextlib import redirect_stdout
 inputs = json.loads(sys.stdin.read())
 conn = sqlite3.connect(sys.argv[1])
 try:
-    cols = {r[1] for r in conn.execute('PRAGMA table_info(auth)')}
-    if not {'mfa', 'session_stamp'}.issubset(cols):
+    auth_cols = {r[1] for r in conn.execute('PRAGMA table_info(auth)')}
+    user_cols = {r[1] for r in conn.execute('PRAGMA table_info(user)')}
+    # The archiving migration drops auth.active after archiving inactive accounts.
+    if (
+        not {'mfa', 'session_stamp'}.issubset(auth_cols)
+        or not {'archived_at', 'archived_by'}.issubset(user_cols)
+        or 'active' in auth_cols
+    ):
         raise RuntimeError(inputs['schemaError'])
     row = conn.execute("SELECT id, email FROM user WHERE role = 'admin' ORDER BY created_at ASC, id ASC LIMIT 1").fetchone()
     if not row:

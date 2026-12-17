@@ -26,7 +26,9 @@ Installing takes a few minutes: StartOS starts Open WebUI once during install so
 
 ### Web UI
 
-The **Web UI** is where users sign in, chat with models, upload documents, and where the admin manages users from the **Admin Panel** and global settings from the **Admin** section of **Settings**. Upstream documentation covers the full feature set; everything you'd configure in a standalone Open WebUI install is configured here the same way.
+The **Web UI** is where users sign in, chat with models, upload documents, and where the admin manages users from the **Admin Panel** and global settings from the **Admin** section of **Settings**.
+
+The **Runtimes** installer in Open WebUI is unavailable on StartOS, including installation over SSH. To run Ollama or llama.cpp on your StartOS server, install it as a separate service and connect it with **Configure Backends**. You can still connect to backends that are already running elsewhere.
 
 ### Two-factor sign-in
 

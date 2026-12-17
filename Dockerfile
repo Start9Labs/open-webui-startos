@@ -1,5 +1,5 @@
 FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS node
-FROM ghcr.io/open-webui/open-webui:0.14.0@sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10
+FROM ghcr.io/open-webui/open-webui:0.14.1@sha256:a26ae0907221c1ad18662a25c4430116c65d53063d43586f9bffbb3e8e528523
 
 # Patch Python Playwright's bundled executable, not system or frontend Node.
 RUN --mount=from=node,source=/usr/local/bin/node,target=/tmp/playwright-node \

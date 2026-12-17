@@ -87,7 +87,7 @@ Since 0.10, Open WebUI reads a PersistentConfig key from the environment **only 
 
 That splits the settings into three groups:
 
-**Environment, re-read every launch** — the session secret, permissive CORS, and three switches held off: the version-update check, admin analytics, and insecure session cookies.
+**Environment, re-read every launch** — the session secret, permissive CORS, secure session cookies, and switches that disable the version-update check, admin analytics, and Runtimes.
 
 **Seeded once at install** and yours from then on: both backend types start disabled, the OpenAI provider arrays start empty, community sharing is off, and the search engine is set to SearXNG. Upstream defaults both backend types to enabled, which would have Open WebUI dialling backends nobody selected. The empty arrays matter for a subtler reason: with no OpenAI base URL in the environment, upstream substitutes its own hosted endpoint and stores that, which would then show up as a pre-filled provider on every fresh install.
 
@@ -220,10 +220,11 @@ Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` —
 1. **Environment variables cannot change a setting after the first launch.** Upstream reads PersistentConfig keys from the environment only while no row exists, which is why this package writes to `webui.db`.
 2. **Both backend types start disabled** and the provider list starts empty, unlike upstream.
 3. **A setting you change by hand is never overwritten** — the package raises a task instead.
-4. **Community sharing, the version-update check, and admin analytics are off.**
-5. **The first account created is the administrator**, and no credential is generated for you.
-6. **Web search requires SearXNG installed and enabled** in Open WebUI's own admin panel; installing it is not enough on its own.
-7. **No riscv64 build.** x86_64 and aarch64 only.
+4. **Community sharing starts off.** The version-update check and admin analytics are disabled.
+5. **The Runtimes installer is disabled** for local and SSH targets. StartOS does not supervise Open WebUI-managed runtimes. Files a local runtime writes outside the data volume do not survive container replacement.
+6. **The first account created is the administrator**, and no credential is generated for you.
+7. **Web search requires SearXNG installed and enabled** in Open WebUI's own admin panel; installing it is not enough on its own.
+8. **No riscv64 build.** x86_64 and aarch64 only.
 
 ---
 
@@ -250,6 +251,7 @@ startos_managed_env_vars:
   - ENABLE_VERSION_UPDATE_CHECK
   - ENABLE_ADMIN_ANALYTICS
   - WEBUI_SESSION_COOKIE_SECURE
+  - ENABLE_RUNTIMES
 dependencies: # all optional; a backend is declared only while selected in Configure Backends, searxng never
   - ollama
   - vllm

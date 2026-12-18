@@ -1,128 +1,148 @@
 import { VersionInfo, IMPOSSIBLE } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.14.1:0',
+  version: '0.14.2:0',
   releaseNotes: {
-    en_US: `Updated Open WebUI to 0.14.1.
+    en_US: `Updated Open WebUI to 0.14.2.
 
 **Before updating**
 
 - Back up Open WebUI. The first start after updating converts the database.
-- **People with access to a shared folder will be able to read its existing memories**, even if those memories were private before. Have each user review their memories in Settings > Personalization and delete any folder memories they do not want to share. Account memories stay private.
-- If you use a local ColBERT reranker, open Admin Settings > Documents and clear the reranking model field or select a different model. ColBERT is no longer bundled.
+- Everyone signed in through a browser must sign in again after the update.
 
 **Features**
 
-- Saved artifacts, shared canvases and customizable Home widgets
-- Linked notes with backlinks, graph view and version history
-- Audio and video input for compatible models, and image editing by area or markup
-- Archive user accounts to block sign-in while keeping their data
+- Chats, notes, knowledge searches, usage statistics and the sidebar load noticeably faster
+- Commit and push from the Git panel of a connected machine, with a saved commit name and email
+
+**Changes**
+
+- Creating or replacing an API key, or approving a new device, now requires a sign-in within the last five minutes. Admins can change this in Admin Settings > Authentication.
+- "JWT Expiration" in Admin Settings > Authentication is now "Browser Session Max Age".
+- "Open WebUI Access" is now off for machine connections that never set it. An admin can turn it back on.
+
+**Fixes**
+
+- Simultaneous canvas edits are no longer lost
+- Easier navigation, tapping and keyboard handling on phones
 
 **Security**
 
 - Fixes security vulnerabilities; upstream recommends updating as soon as possible
 
-**Changes**
-
-- Installing Ollama or llama.cpp from Admin Settings > Connections > Runtimes is unavailable on StartOS. Install the Ollama or llama.cpp service instead and connect it with the Configure Backends action.
-
-[Full release notes](https://github.com/open-webui/open-webui/releases/tag/v0.14.1)`,
-    es_ES: `Open WebUI actualizado a 0.14.1.
+[Full release notes](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
+    es_ES: `Open WebUI actualizado a 0.14.2.
 
 **Antes de actualizar**
 
 - Haga una copia de seguridad de Open WebUI. El primer inicio tras la actualización convierte la base de datos.
-- **Las personas con acceso a una carpeta compartida podrán leer sus memorias existentes**, aunque antes fueran privadas. Pida a cada usuario que revise sus memorias en Configuración > Personalización y elimine de las carpetas compartidas las que quiera mantener privadas. Las memorias de cuenta siguen siendo privadas.
-- Si usa un reordenador ColBERT local, abra Configuración de administración > Documentos y borre el contenido del campo del modelo de reordenación o elija otro modelo. ColBERT ya no viene incluido.
+- Quien haya iniciado sesión desde un navegador deberá volver a iniciarla después de la actualización.
 
 **Novedades**
 
-- Artefactos guardados, lienzos compartidos y widgets personalizables en la página de inicio
-- Notas enlazadas con retroenlaces, vista de grafo e historial de versiones
-- Entrada de audio y vídeo para modelos compatibles, y edición de imágenes por zona o con anotaciones
-- Archivar cuentas de usuario para bloquear el inicio de sesión conservando sus datos
+- Los chats, las notas, las búsquedas en bases de conocimiento, las estadísticas de uso y la barra lateral cargan notablemente más rápido
+- Confirmar y publicar cambios desde el panel Git de una máquina conectada, con un nombre y correo de autor guardados
+
+**Cambios**
+
+- Crear o sustituir una clave de API, o aprobar un dispositivo nuevo, requiere ahora haber iniciado sesión en los últimos cinco minutos. Los administradores pueden cambiarlo en Configuración de administración > Autenticación.
+- «JWT Expiration» en Configuración de administración > Autenticación pasa a llamarse «Browser Session Max Age».
+- «Open WebUI Access» queda desactivado en las conexiones de máquina que nunca lo configuraron. Un administrador puede volver a activarlo.
+
+**Correcciones**
+
+- Las ediciones simultáneas de un lienzo ya no se pierden
+- Navegación, pulsaciones y teclado más cómodos en el móvil
 
 **Seguridad**
 
 - Corrige vulnerabilidades de seguridad; el proyecto recomienda actualizar cuanto antes
 
-**Cambios**
-
-- En StartOS no se puede instalar Ollama ni llama.cpp desde Configuración de administración > Conexiones > Runtimes. Instale el servicio Ollama o llama.cpp y conéctelo con la acción Configurar backends.
-
-[Notas completas de la versión](https://github.com/open-webui/open-webui/releases/tag/v0.14.1)`,
-    de_DE: `Open WebUI auf 0.14.1 aktualisiert.
+[Notas completas de la versión](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
+    de_DE: `Open WebUI auf 0.14.2 aktualisiert.
 
 **Vor dem Update**
 
 - Sichern Sie Open WebUI. Beim ersten Start nach dem Update wird die Datenbank umgestellt.
-- **Personen mit Zugriff auf einen geteilten Ordner können dessen bestehende Erinnerungen lesen**, auch wenn diese bisher privat waren. Bitten Sie alle Nutzer, ihre Erinnerungen unter Einstellungen > Personalisierung zu prüfen und Ordnererinnerungen zu löschen, die sie nicht teilen möchten. Erinnerungen auf Kontoebene bleiben privat.
-- Wenn Sie einen lokalen ColBERT-Reranker verwenden, öffnen Sie Admin-Einstellungen > Dokumente. Leeren Sie das Modellfeld für den Reranker oder wählen Sie ein anderes Modell. ColBERT ist nicht mehr enthalten.
+- Alle, die über einen Browser angemeldet sind, müssen sich nach dem Update erneut anmelden.
 
 **Neuerungen**
 
-- Gespeicherte Artefakte, gemeinsame Canvas-Flächen und anpassbare Widgets auf der Startseite
-- Verknüpfte Notizen mit Rückverweisen, Graphansicht und Versionsverlauf
-- Audio- und Videoeingabe für kompatible Modelle sowie Bildbearbeitung nach Bereich oder mit Markierungen
-- Benutzerkonten archivieren, um die Anmeldung zu sperren und ihre Daten zu behalten
+- Chats, Notizen, Wissenssuchen, Nutzungsstatistiken und die Seitenleiste laden deutlich schneller
+- Commit und Push aus dem Git-Bereich einer verbundenen Maschine, mit gespeichertem Autorennamen und E-Mail-Adresse
+
+**Änderungen**
+
+- Das Erstellen oder Ersetzen eines API-Schlüssels und das Freigeben eines neuen Geräts erfordern jetzt eine Anmeldung innerhalb der letzten fünf Minuten. Administratoren können das unter Admin-Einstellungen > Authentifizierung ändern.
+- „JWT Expiration“ unter Admin-Einstellungen > Authentifizierung heißt jetzt „Browser Session Max Age“.
+- „Open WebUI Access“ ist für Maschinenverbindungen, bei denen es nie eingestellt wurde, jetzt aus. Ein Administrator kann es wieder einschalten.
+
+**Fehlerbehebungen**
+
+- Gleichzeitige Bearbeitungen einer Canvas-Fläche gehen nicht mehr verloren
+- Einfachere Navigation, Bedienung und Tastatur auf dem Smartphone
 
 **Sicherheit**
 
 - Behebt Sicherheitslücken; das Projekt empfiehlt, so bald wie möglich zu aktualisieren
 
-**Änderungen**
-
-- Ollama oder llama.cpp lassen sich unter StartOS nicht über Admin-Einstellungen > Verbindungen > Runtimes installieren. Installieren Sie stattdessen den Ollama- oder llama.cpp-Dienst und verbinden Sie ihn mit der Aktion Backends konfigurieren.
-
-[Vollständige Versionshinweise](https://github.com/open-webui/open-webui/releases/tag/v0.14.1)`,
-    pl_PL: `Zaktualizowano Open WebUI do wersji 0.14.1.
+[Vollständige Versionshinweise](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
+    pl_PL: `Zaktualizowano Open WebUI do wersji 0.14.2.
 
 **Przed aktualizacją**
 
 - Wykonaj kopię zapasową Open WebUI. Pierwsze uruchomienie po aktualizacji przekształci bazę danych.
-- **Osoby z dostępem do udostępnionego folderu będą mogły odczytać zapisane w nim wspomnienia**, nawet jeśli wcześniej były prywatne. Poproś użytkowników, aby w Ustawieniach > Personalizacja przejrzeli wspomnienia z udostępnionych folderów i usunęli te, których nie chcą udostępniać. Wspomnienia przypisane do konta pozostaną prywatne.
-- Jeśli korzystasz z lokalnego modelu ColBERT do zmiany rankingu, wyczyść pole modelu lub wybierz inny model w Ustawieniach administratora > Dokumenty. ColBERT nie jest już dołączony.
+- Wszyscy zalogowani przez przeglądarkę muszą zalogować się ponownie po aktualizacji.
 
 **Nowości**
 
-- Zapisane artefakty, współdzielone kanwy i konfigurowalne widżety na stronie głównej
-- Powiązane notatki z linkami zwrotnymi, widokiem grafu i historią wersji
-- Wejście audio i wideo dla zgodnych modeli oraz edycja obrazów według obszaru lub adnotacji
-- Archiwizacja kont użytkowników, która blokuje logowanie i zachowuje ich dane
+- Czaty, notatki, wyszukiwanie w bazach wiedzy, statystyki użycia i pasek boczny ładują się wyraźnie szybciej
+- Zatwierdzanie i wypychanie zmian z panelu Git podłączonej maszyny, z zapisaną nazwą i adresem e-mail autora
+
+**Zmiany**
+
+- Utworzenie lub zastąpienie klucza API albo zatwierdzenie nowego urządzenia wymaga teraz logowania w ciągu ostatnich pięciu minut. Administratorzy mogą to zmienić w Ustawieniach administratora > Uwierzytelnianie.
+- „JWT Expiration” w Ustawieniach administratora > Uwierzytelnianie nazywa się teraz „Browser Session Max Age”.
+- „Open WebUI Access” jest teraz wyłączone dla połączeń z maszynami, w których nigdy go nie ustawiono. Administrator może je ponownie włączyć.
+
+**Poprawki**
+
+- Równoczesne edycje kanwy nie są już tracone
+- Wygodniejsza nawigacja, dotyk i klawiatura na telefonach
 
 **Bezpieczeństwo**
 
 - Usuwa luki bezpieczeństwa; twórcy zalecają jak najszybszą aktualizację
 
-**Zmiany**
-
-- W StartOS nie można instalować Ollama ani llama.cpp z poziomu Ustawienia administratora > Połączenia > Runtimes. Zainstaluj usługę Ollama lub llama.cpp i połącz ją akcją Konfiguruj backendy.
-
-[Pełne informacje o wydaniu](https://github.com/open-webui/open-webui/releases/tag/v0.14.1)`,
-    fr_FR: `Open WebUI mis à jour vers 0.14.1.
+[Pełne informacje o wydaniu](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
+    fr_FR: `Open WebUI mis à jour vers 0.14.2.
 
 **Avant la mise à jour**
 
 - Sauvegardez Open WebUI. Le premier démarrage après la mise à jour convertit la base de données.
-- **Les personnes qui ont accès à un dossier partagé pourront lire les mémoires déjà enregistrées dans ce dossier**, même si elles étaient privées auparavant. Demandez à chaque utilisateur de vérifier ses mémoires dans Paramètres > Personnalisation et de supprimer, dans les dossiers partagés, celles qu’il souhaite garder privées. Les mémoires du compte restent privées.
-- Si vous utilisez ColBERT comme modèle de reclassement local, ouvrez Paramètres d’administration > Documents et videz le champ du modèle de reclassement ou choisissez un autre modèle. ColBERT n’est plus inclus.
+- Toute personne connectée depuis un navigateur devra se reconnecter après la mise à jour.
 
 **Nouveautés**
 
-- Artefacts enregistrés, canevas partagés et widgets personnalisables sur la page d'accueil
-- Notes liées avec rétroliens, vue en graphe et historique des versions
-- Entrée audio et vidéo pour les modèles compatibles, et retouche d'images par zone ou par annotation
-- Archivage des comptes utilisateur pour bloquer la connexion tout en conservant leurs données
+- Les discussions, les notes, les recherches dans les bases de connaissances, les statistiques d'utilisation et la barre latérale se chargent nettement plus vite
+- Commit et push depuis le panneau Git d'une machine connectée, avec un nom et une adresse e-mail d'auteur enregistrés
+
+**Changements**
+
+- Créer ou remplacer une clé d'API, ou approuver un nouvel appareil, exige désormais une connexion datant de moins de cinq minutes. Les administrateurs peuvent modifier ce réglage dans Paramètres d'administration > Authentification.
+- « JWT Expiration » dans Paramètres d'administration > Authentification s'appelle désormais « Browser Session Max Age ».
+- « Open WebUI Access » est désormais désactivé pour les connexions de machine qui ne l'ont jamais réglé. Un administrateur peut le réactiver.
+
+**Corrections**
+
+- Les modifications simultanées d'un canevas ne sont plus perdues
+- Navigation, saisie tactile et clavier plus pratiques sur téléphone
 
 **Sécurité**
 
 - Corrige des failles de sécurité ; le projet recommande de mettre à jour au plus vite
 
-**Changements**
-
-- Sur StartOS, l'installation d'Ollama ou de llama.cpp depuis Paramètres d'administration > Connexions > Runtimes n'est pas disponible. Installez plutôt le service Ollama ou llama.cpp et connectez-le avec l'action Configurer les backends.
-
-[Notes de version complètes](https://github.com/open-webui/open-webui/releases/tag/v0.14.1)`,
+[Notes de version complètes](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
   },
   migrations: {
     up: async ({ effects }) => {},

@@ -122,7 +122,7 @@ One interface, serving the chat UI and Open WebUI's API.
 
 The port is bound on the `ui-multi` MultiHost and is not masked. The package keeps the Secure flag on Open WebUI's browser access and refresh cookies. An HTTP address can load the sign-in page without supporting a browser session.
 
-**Only the Web UI's own addresses may call Open WebUI from a browser.** `CORS_ALLOW_ORIGIN` lists the origin of each one, and live chat updates accept the same list. Adding or removing an address restarts Open WebUI with the new list. A web app at any other address cannot read Open WebUI's responses; clients outside a browser are unaffected.
+The package sets `CORS_ALLOW_ORIGIN` to the enabled, non-local Web UI origins. This restricts cross-origin API reads and Socket.IO connections from browsers; it does not block all HTTP requests. Open WebUI restarts when the allowlist changes. If no non-local address is enabled, the allowlist trusts no browser origin. Clients that send no `Origin` header are unaffected by this allowlist.
 
 ## Installation and First-Run Flow
 

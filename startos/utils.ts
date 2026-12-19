@@ -38,15 +38,13 @@ export const seedMounts = sdk.Mounts.of().mountVolume({
 
 export const webuiDb = '/app/backend/data/webui.db'
 
-/** The origin of every address a browser can open the Web UI at. */
+/** The enabled non-local Web UI origins. */
 export const getUiOrigins = (effects: T.Effects): Promise<string[]> =>
   sdk.host
     .getOwn(effects, uiHostId, (host) => {
-      const ui = Object.values(host?.bindings ?? {})
-        .flatMap((b) => Object.values(b.interfaces))
-        .find((i) => i.id === uiInterfaceId)
-      const urls = ui?.addressInfo.nonLocal.format() ?? []
-      return [...new Set(urls.map((url) => new URL(url).origin))].sort()
+      const ui = host?.bindings[uiPort]?.interfaces[uiInterfaceId]
+      const urls = ui?.addressInfo.nonLocal.format('url') ?? []
+      return [...new Set(urls.map((url) => url.origin))].sort()
     })
     .const()
 
@@ -62,8 +60,8 @@ export const daemonEnv = (
   uiOrigins: string[] = [],
 ) => ({
   WEBUI_SECRET_KEY,
-  // Open WebUI exits on an empty list, and defaults to every origin when unset.
-  CORS_ALLOW_ORIGIN: uiOrigins.join(';') || `http://localhost:${uiPort}`,
+  // Open WebUI accepts this URL; browser origins never include the path.
+  CORS_ALLOW_ORIGIN: uiOrigins.join(';') || 'https://no-origin.invalid/',
   ENABLE_VERSION_UPDATE_CHECK: 'false',
   ENABLE_ADMIN_ANALYTICS: 'false',
   // Browser auth cookies inherit this setting.

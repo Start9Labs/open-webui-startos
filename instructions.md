@@ -30,6 +30,8 @@ The **Web UI** is where users sign in, chat with models, upload documents, and w
 
 Use an **HTTPS** address from the **Web UI** interface to sign in. If StartOS signed the certificate, [trust your server's Root CA](https://docs.start9.com/start-os/trust-ca.html) on the device you use to sign in.
 
+If you integrate Open WebUI into another website, have that website's server call the API. Its browser code cannot read Open WebUI's API responses directly.
+
 The **Runtimes** installer in Open WebUI is unavailable on StartOS, including installation over SSH. To run Ollama or llama.cpp on your StartOS server, install it as a separate service and connect it with **Configure Backends**. You can still connect to backends that are already running elsewhere.
 
 ### Two-factor sign-in

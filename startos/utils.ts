@@ -48,6 +48,7 @@ export const daemonEnv = (WEBUI_SECRET_KEY: string) => ({
   CORS_ALLOW_ORIGIN: '*',
   ENABLE_VERSION_UPDATE_CHECK: 'false',
   ENABLE_ADMIN_ANALYTICS: 'false',
+  // Browser auth cookies inherit this setting.
   WEBUI_SESSION_COOKIE_SECURE: 'true',
   ENABLE_RUNTIMES: 'false',
 })

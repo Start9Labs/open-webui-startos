@@ -120,7 +120,7 @@ One interface, serving the chat UI and Open WebUI's API.
 | --------- | ---- | ---- | ---- | ------------------------------- |
 | Web UI    | `ui` | ui   | 8080 | The web interface of Open WebUI |
 
-The port is bound on the `ui-multi` MultiHost and is not masked.
+The port is bound on the `ui-multi` MultiHost and is not masked. The package keeps the Secure flag on Open WebUI's browser access and refresh cookies. An HTTP address can load the sign-in page without supporting a browser session.
 
 ## Installation and First-Run Flow
 
@@ -213,7 +213,7 @@ Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` —
 
 - **Included:** `webui.db` with every account, chat, and setting; uploaded documents and the vector store; and `store.json` with the session secret and the ownership records.
 - **Skipped during backup and restore:** the embedding and Whisper model caches, the tiktoken cache, and temporary speech and transcription files. Backing up again to the same target removes copies an older backup left there.
-- **Restore:** init copies the bundled models back from the image; other models need access to their download sources. Sessions survive because the secret does. Backend addresses are re-resolved on the first start, so a backend that now sits on a different port is repaired rather than left broken.
+- **Restore:** init copies the bundled models back from the image; other models need access to their download sources. The session secret and server-side session records are restored. Renewing a bound browser session still requires its key at the original origin. Backend addresses are re-resolved on the first start, so a backend that now sits on a different port is repaired rather than left broken.
 
 ## Limitations and Differences
 

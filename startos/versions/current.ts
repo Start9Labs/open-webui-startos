@@ -29,6 +29,7 @@ export const current = VersionInfo.of({
 **Security**
 
 - Fixes security vulnerabilities; upstream recommends updating as soon as possible
+- Web pages from other services on your server can no longer read a signed-in user's chats, files and settings. Browser integrations at other addresses can no longer read Open WebUI's API responses.
 
 [Full release notes](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
     es_ES: `Open WebUI actualizado a 0.14.2.
@@ -57,6 +58,7 @@ export const current = VersionInfo.of({
 **Seguridad**
 
 - Corrige vulnerabilidades de seguridad; el proyecto recomienda actualizar cuanto antes
+- Las páginas web de otros servicios de su servidor ya no pueden leer los chats, archivos y ajustes de un usuario con la sesión iniciada. Las integraciones web alojadas en otras direcciones ya no pueden leer las respuestas de la API de Open WebUI desde el navegador.
 
 [Notas completas de la versión](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
     de_DE: `Open WebUI auf 0.14.2 aktualisiert.
@@ -85,6 +87,7 @@ export const current = VersionInfo.of({
 **Sicherheit**
 
 - Behebt Sicherheitslücken; das Projekt empfiehlt, so bald wie möglich zu aktualisieren
+- Webseiten anderer Dienste auf Ihrem Server können Chats, Dateien und Einstellungen angemeldeter Benutzer nicht mehr lesen. Web-Integrationen unter anderen Adressen können die API-Antworten von Open WebUI im Browser nicht mehr lesen.
 
 [Vollständige Versionshinweise](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
     pl_PL: `Zaktualizowano Open WebUI do wersji 0.14.2.
@@ -113,6 +116,7 @@ export const current = VersionInfo.of({
 **Bezpieczeństwo**
 
 - Usuwa luki bezpieczeństwa; twórcy zalecają jak najszybszą aktualizację
+- Strony innych usług na serwerze nie mogą już odczytywać czatów, plików i ustawień zalogowanego użytkownika. Integracje internetowe działające pod innymi adresami nie mogą już odczytywać odpowiedzi API Open WebUI w przeglądarce.
 
 [Pełne informacje o wydaniu](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
     fr_FR: `Open WebUI mis à jour vers 0.14.2.
@@ -141,6 +145,7 @@ export const current = VersionInfo.of({
 **Sécurité**
 
 - Corrige des failles de sécurité ; le projet recommande de mettre à jour au plus vite
+- Les pages web des autres services de votre serveur ne peuvent plus lire les discussions, fichiers et paramètres d’un utilisateur connecté. Les intégrations web hébergées à d’autres adresses ne peuvent plus lire les réponses de l’API d’Open WebUI depuis le navigateur.
 
 [Notes de version complètes](https://github.com/open-webui/open-webui/releases/tag/v0.14.2)`,
   },

@@ -87,7 +87,7 @@ Since 0.10, Open WebUI reads a PersistentConfig key from the environment **only 
 
 That splits the settings into three groups:
 
-**Environment, re-read every launch** — the session secret, permissive CORS, secure session cookies, and switches that disable the version-update check, admin analytics, and Runtimes.
+**Environment, re-read every launch** — the session secret, the allowed browser origins, secure session cookies, and switches that disable the version-update check, admin analytics, and Runtimes.
 
 **Seeded once at install** and yours from then on: both backend types start disabled, the OpenAI provider arrays start empty, community sharing is off, and the search engine is set to SearXNG. Upstream defaults both backend types to enabled, which would have Open WebUI dialling backends nobody selected. The empty arrays matter for a subtler reason: with no OpenAI base URL in the environment, upstream substitutes its own hosted endpoint and stores that, which would then show up as a pre-filled provider on every fresh install.
 
@@ -121,6 +121,8 @@ One interface, serving the chat UI and Open WebUI's API.
 | Web UI    | `ui` | ui   | 8080 | The web interface of Open WebUI |
 
 The port is bound on the `ui-multi` MultiHost and is not masked. The package keeps the Secure flag on Open WebUI's browser access and refresh cookies. An HTTP address can load the sign-in page without supporting a browser session.
+
+The package sets `CORS_ALLOW_ORIGIN` to the enabled, non-local Web UI origins. This restricts cross-origin API reads and Socket.IO connections from browsers; it does not block all HTTP requests. Open WebUI restarts when the allowlist changes. If no non-local address is enabled, the allowlist trusts no browser origin. Clients that send no `Origin` header are unaffected by this allowlist.
 
 ## Installation and First-Run Flow
 

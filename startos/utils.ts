@@ -4,6 +4,8 @@ import { i18n } from './i18n'
 import { sdk } from './sdk'
 
 export const uiPort = 8080
+export const uiHostId = 'ui-multi'
+export const uiInterfaceId = 'ui'
 
 /** Persisted dependency URLs keep the bridge IP spelling across SDK updates. */
 export async function toStoredBridgeAddress(
@@ -36,6 +38,16 @@ export const seedMounts = sdk.Mounts.of().mountVolume({
 
 export const webuiDb = '/app/backend/data/webui.db'
 
+/** The enabled non-local Web UI origins. */
+export const getUiOrigins = (effects: T.Effects): Promise<string[]> =>
+  sdk.host
+    .getOwn(effects, uiHostId, (host) => {
+      const ui = host?.bindings[uiPort]?.interfaces[uiInterfaceId]
+      const urls = ui?.addressInfo.nonLocal.format('url') ?? []
+      return [...new Set(urls.map((url) => url.origin))].sort()
+    })
+    .const()
+
 /**
  * Environment Open WebUI re-reads on every launch. PersistentConfig keys are
  * deliberately absent: since 0.10 the environment only seeds those on the very
@@ -43,9 +55,13 @@ export const webuiDb = '/app/backend/data/webui.db'
  * `webui.db` instead (`managedConfig.ts`). Anything added here must be a value
  * Open WebUI reads from the environment on every start.
  */
-export const daemonEnv = (WEBUI_SECRET_KEY: string) => ({
+export const daemonEnv = (
+  WEBUI_SECRET_KEY: string,
+  uiOrigins: string[] = [],
+) => ({
   WEBUI_SECRET_KEY,
-  CORS_ALLOW_ORIGIN: '*',
+  // Open WebUI accepts this URL; browser origins never include the path.
+  CORS_ALLOW_ORIGIN: uiOrigins.join(';') || 'https://no-origin.invalid/',
   ENABLE_VERSION_UPDATE_CHECK: 'false',
   ENABLE_ADMIN_ANALYTICS: 'false',
   // Browser auth cookies inherit this setting.

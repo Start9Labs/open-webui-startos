@@ -1,7 +1,7 @@
 import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { sdk } from './sdk'
-import { daemonEnv, mainMounts, uiPort } from './utils'
+import { daemonEnv, getUiOrigins, mainMounts, uiPort } from './utils'
 import { resolveBaseUrls } from './backends'
 import {
   reconcileManagedConfig,
@@ -66,7 +66,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     ),
     exec: {
       command: sdk.useEntrypoint(),
-      env: daemonEnv(WEBUI_SECRET_KEY),
+      env: daemonEnv(WEBUI_SECRET_KEY, await getUiOrigins(effects)),
     },
     ready: {
       display: i18n('Web Interface'),

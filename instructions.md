@@ -44,7 +44,9 @@ Open WebUI can work on files you keep in StartOS shared volumes, such as a proje
 
 **Every Open WebUI user who can use the Local machine, or a tool that works with files, can reach every volume you share with Open WebUI.** Share only what those users and the models they run may see, and choose **Read** unless files need to change.
 
-Save files inside a volume's own folder: anything saved directly in `/mnt/volumes` is lost when Open WebUI restarts. Renaming a volume changes its path, so update any start directory or tool that uses the old one. If a volume is offline, Open WebUI keeps running and the **Shared Volumes** health check names what is missing.
+Save files inside a volume's own folder: anything saved directly in `/mnt/volumes` is lost when Open WebUI restarts. Renaming a volume changes its path, so update any start directory or tool that uses the old one.
+
+If a volume is offline or its name is too long, Open WebUI keeps running and the **Shared Volumes** health check names the volume. Reconnect offline drives or shares. If the check asks you to shorten a volume name, rename it in StartOS.
 
 On a local volume or external drive, other services may be unable to open files the Local machine creates. If so, ask it to run `chmod a+r` on them, or `chmod a+rw` to let other services change them too.
 

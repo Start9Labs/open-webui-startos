@@ -70,18 +70,25 @@ export const main = sdk.setupMain(async ({ effects }) => {
     'open-webui-sub',
   )
 
-  const mounted: string[] = []
-  const unavailable: string[] = []
+  const unavailableLabels: string[] = []
   // Granting, revoking, renaming or changing a shared volume re-runs main.
   const granted = await sdk.getSharedVolumes(effects).const()
   for (const { id, name, readonly } of granted) {
-    const outcome = await subcontainer.tryMountSharedVolume({
-      id,
-      mountpoint: `${sharedVolumesRoot}/${name}`,
-      readonly,
-    })
-    if (outcome.kind === 'mounted') mounted.push(name)
-    else unavailable.push(name)
+    const mountpoint = `${sharedVolumesRoot}/${name}`
+    const target = await subcontainer.subpath(mountpoint)
+    try {
+      const outcome = await subcontainer.tryMountSharedVolume({
+        id,
+        mountpoint,
+        readonly,
+      })
+      if (outcome.kind === 'unavailable') unavailableLabels.push(name)
+    } catch (cause) {
+      const error = cause as NodeJS.ErrnoException | null | undefined
+      // StartOS does not bound the length of a volume name.
+      if (error?.code !== 'ENAMETOOLONG' || error.path !== target) throw cause
+      unavailableLabels.push(i18n('${name} (shorten the name)', { name }))
+    }
   }
 
   const daemons = sdk.Daemons.of(effects).addDaemon('primary', {
@@ -116,18 +123,18 @@ export const main = sdk.setupMain(async ({ effects }) => {
       gracePeriod: 0,
       trigger: sdk.trigger.onceTrigger,
       fn: () =>
-        unavailable.length
+        unavailableLabels.length
           ? {
               result: 'failure',
               message: i18n('Not available: ${names}', {
-                names: unavailable.join(', '),
+                names: unavailableLabels.join(', '),
               }),
             }
           : {
               result: 'success',
               message: i18n('Available under ${path}: ${names}', {
                 path: sharedVolumesRoot,
-                names: mounted.join(', '),
+                names: granted.map(({ name }) => name).join(', '),
               }),
             },
     },

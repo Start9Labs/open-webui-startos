@@ -67,11 +67,11 @@ Two package-owned volumes, and one of them never enters a container.
 
 ### Shared volumes
 
-Every StartOS shared volume granted to the service is mounted into `open-webui-sub` at `/mnt/volumes/<volume name>`, read-only or writable as granted. The mounts exist for code that runs in that container: the Local Machine (Open Terminal) and Python tools and functions. Open WebUI itself stores nothing there; `webui.db`, uploads and knowledge bases stay on `open-webui`, and nothing in a shared volume is indexed.
+Open WebUI mounts granted StartOS shared volumes into `open-webui-sub` at `/mnt/volumes/<volume name>`, read-only or writable as granted. The mounts exist for code that runs in that container: the Local Machine (Open Terminal) and Python tools and functions. Open WebUI itself stores nothing there; `webui.db`, uploads and knowledge bases stay on `open-webui`, and nothing in a shared volume is indexed.
 
 - **Any change to a grant restarts Open WebUI**: granting, revoking, changing the access mode, renaming, or the volume going offline or coming back. A rename moves the path.
-- **An unavailable volume does not stop the service.** Its path is inaccessible and the `shared-volumes` check names it.
-- **Everything in the container runs as root**, so files created on a local or attached-drive volume belong to root. Files made with ordinary commands are world-readable; files the Local Machine's file tools create are mode `0600`, so another service running as a different user cannot read them until their mode is changed. Overwriting a file keeps its mode. A network share sets its own ownership and modes.
+- **An offline volume does not stop the service.** Its path is inaccessible and the `shared-volumes` check names it. The check also identifies names too long to use as mountpoints.
+- **Everything in the container runs as root**, so files created on a local or attached-drive volume belong to root. The Local Machine's shell uses umask `022`, but its file tools create files with mode `0600`. Another service running as a different user cannot read those files until their mode is changed. StartOS presents CIFS entries as `nobody`, with files at `0666` and directories at `0777`; `chmod` does not apply there.
 - **There is no per-user boundary.** Any Open WebUI user who can use the Local Machine, or a tool that touches files, reaches every granted volume.
 - `/mnt/volumes` itself is container storage: anything written beside a mounted volume is lost on restart.
 
@@ -222,7 +222,7 @@ Two checks, the second only while a shared volume is granted.
 
 The two minutes of grace covers the model load. A failure after that is the app — most often a backend it cannot reach or a configuration value it rejects, both named in the service logs.
 
-`shared-volumes` is decided once per start and does not affect `primary`. A failure names each volume that could not be mounted: reconnect its drive or network share, and restart Open WebUI if StartOS has not already done so.
+`shared-volumes` reports mount outcomes once per start and does not affect `primary`. Reconnect any drive or network share it reports as unavailable; if StartOS does not restart Open WebUI, restart it manually. If a volume name is too long for a mountpoint, rename it in StartOS.
 
 ## Backups and Restore
 

@@ -58,6 +58,9 @@ export default {
     59: 'Ajusta cómo Open WebUI recuerda cosas sobre ti entre chats: si el modelo actualiza los recuerdos por sí mismo, con qué frecuencia y cuánta memoria entra en cada chat.',
     60: 'Open WebUI aún no se ha configurado. Inicia el servicio, abre la interfaz web y registra la primera cuenta (que se convierte en administradora) antes de cambiar los ajustes de memoria.',
     61: 'Ajustes de memoria guardados. Se aplican al siguiente mensaje del chat, sin reiniciar.',
+    62: 'Volúmenes compartidos',
+    63: 'No disponibles: ${names}',
+    64: 'Disponibles en ${path}: ${names}',
   },
   de_DE: {
     0: 'Open WebUI wird gestartet!',
@@ -116,6 +119,9 @@ export default {
     59: 'Lege fest, wie sich Open WebUI zwischen Chats an dich erinnert: ob das Modell Erinnerungen selbst aktualisiert, wie oft und wie viel Erinnerung in jeden Chat einfließt.',
     60: 'Open WebUI ist noch nicht eingerichtet. Starte den Dienst, öffne die Weboberfläche und registriere das erste Konto (es wird zum Administrator), bevor du die Gedächtnis-Einstellungen änderst.',
     61: 'Gedächtnis-Einstellungen gespeichert. Sie gelten ab der nächsten Chat-Nachricht, ohne Neustart.',
+    62: 'Freigegebene Volumes',
+    63: 'Nicht verfügbar: ${names}',
+    64: 'Verfügbar unter ${path}: ${names}',
   },
   pl_PL: {
     0: 'Uruchamianie Open WebUI!',
@@ -174,6 +180,9 @@ export default {
     59: 'Dostosuj, jak Open WebUI pamięta informacje o tobie między czatami: czy model sam aktualizuje wspomnienia, jak często i ile pamięci trafia do każdego czatu.',
     60: 'Open WebUI nie zostało jeszcze skonfigurowane. Uruchom usługę, otwórz interfejs WWW i zarejestruj pierwsze konto (zostanie administratorem), zanim zmienisz ustawienia pamięci.',
     61: 'Ustawienia pamięci zapisane. Obowiązują od następnej wiadomości na czacie, bez restartu.',
+    62: 'Woluminy współdzielone',
+    63: 'Niedostępne: ${names}',
+    64: 'Dostępne w ${path}: ${names}',
   },
   fr_FR: {
     0: "Démarrage d'Open WebUI !",
@@ -232,5 +241,8 @@ export default {
     59: 'Réglez la façon dont Open WebUI se souvient de vous d’un chat à l’autre : si le modèle met à jour les souvenirs de lui-même, à quelle fréquence et quelle quantité de mémoire entre dans chaque chat.',
     60: 'Open WebUI n’est pas encore configuré. Démarrez le service, ouvrez l’interface web et créez le premier compte (qui devient administrateur) avant de modifier les paramètres de mémoire.',
     61: 'Paramètres de mémoire enregistrés. Ils s’appliquent dès le prochain message du chat, sans redémarrage.',
+    62: 'Volumes partagés',
+    63: 'Indisponibles : ${names}',
+    64: 'Disponibles sous ${path} : ${names}',
   },
 } satisfies Record<string, LangDict>

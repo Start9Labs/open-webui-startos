@@ -36,6 +36,8 @@ export const seedMounts = sdk.Mounts.of().mountVolume({
   readonly: false,
 })
 
+export const sharedVolumesRoot = '/mnt/volumes'
+
 export const webuiDb = '/app/backend/data/webui.db'
 
 /** The enabled non-local Web UI origins. */

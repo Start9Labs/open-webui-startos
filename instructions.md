@@ -34,6 +34,22 @@ If you integrate Open WebUI into another website, have that website's server cal
 
 The **Runtimes** installer in Open WebUI is unavailable on StartOS, including installation over SSH. To run Ollama or llama.cpp on your StartOS server, install it as a separate service and connect it with **Configure Backends**. You can still connect to backends that are already running elsewhere.
 
+### Working with files from shared volumes
+
+Open WebUI can work on files you keep in StartOS shared volumes, such as a projects folder on an external drive. They are available to a **Local** machine added in Open WebUI, and to Python tools and functions.
+
+1. In StartOS, open **System → Shared Volumes** and create a volume, or pick one you already have.
+2. Give Open WebUI access to it, either there or on this service's **Shared Volumes** tab. **Read** lets Open WebUI open the files; **Read/write** also lets it change and delete them. Open WebUI restarts.
+3. The files are now at `/mnt/volumes/<volume name>`. Tell the model that path, or set it as the machine's **Start directory** to begin there. Otherwise a **Local** machine starts in its own workspace folder, which is kept and backed up with Open WebUI.
+
+**Every Open WebUI user who can use the Local machine, or a tool that works with files, can reach every volume you share with Open WebUI.** Share only what those users and the models they run may see, and choose **Read** unless files need to change.
+
+Save files inside a volume's own folder: anything saved directly in `/mnt/volumes` is lost when Open WebUI restarts. Renaming a volume changes its path, so update any start directory or tool that uses the old one. If a volume is offline, Open WebUI keeps running and the **Shared Volumes** health check names what is missing.
+
+On a local volume or external drive, other services may be unable to open files the Local machine creates. If so, ask it to run `chmod a+r` on them, or `chmod a+rw` to let other services change them too.
+
+Shared volumes do not add documents to a Knowledge Base; upload those in Open WebUI. StartOS backs shared volumes up separately from Open WebUI.
+
 ### Two-factor sign-in
 
 An administrator can require an authenticator app under **Settings → Authentication** in the **Admin** section. Keep the single-use recovery codes somewhere safe. If the first admin loses both the authenticator and those codes, use **Reset Admin Two-Factor Authentication** on StartOS, sign in with the password, redeem the returned token within 30 minutes, and enroll a new authenticator.

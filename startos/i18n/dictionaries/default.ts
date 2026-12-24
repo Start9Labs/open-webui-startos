@@ -57,6 +57,9 @@ const dict = {
   'Tune how Open WebUI remembers things about you between chats: whether the model updates memories by itself, how often, and how much memory goes into each chat.': 59,
   "Open WebUI hasn't been set up yet. Start the service, open the Web UI, and register the first account (which becomes the admin) before changing memory settings.": 60,
   'Memory settings saved. They apply to the next chat message, with no restart.': 61,
+  'Shared Volumes': 62,
+  'Not available: ${names}': 63,
+  'Available under ${path}: ${names}': 64,
 } as const
 
 export type I18nKey = keyof typeof dict

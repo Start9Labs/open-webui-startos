@@ -1,7 +1,13 @@
 import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { sdk } from './sdk'
-import { daemonEnv, getUiOrigins, mainMounts, uiPort } from './utils'
+import {
+  daemonEnv,
+  getUiOrigins,
+  mainMounts,
+  sharedVolumesRoot,
+  uiPort,
+} from './utils'
 import { resolveBaseUrls } from './backends'
 import {
   reconcileManagedConfig,
@@ -57,13 +63,29 @@ export const main = sdk.setupMain(async ({ effects }) => {
     )
   }
 
-  return sdk.Daemons.of(effects).addDaemon('primary', {
-    subcontainer: sdk.SubContainer.of(
-      effects,
-      { imageId: 'open-webui' },
-      mainMounts,
-      'open-webui-sub',
-    ),
+  const subcontainer = sdk.SubContainer.of(
+    effects,
+    { imageId: 'open-webui' },
+    mainMounts,
+    'open-webui-sub',
+  )
+
+  const mounted: string[] = []
+  const unavailable: string[] = []
+  // Granting, revoking, renaming or changing a shared volume re-runs main.
+  const granted = await sdk.getSharedVolumes(effects).const()
+  for (const { id, name, readonly } of granted) {
+    const outcome = await subcontainer.tryMountSharedVolume({
+      id,
+      mountpoint: `${sharedVolumesRoot}/${name}`,
+      readonly,
+    })
+    if (outcome.kind === 'mounted') mounted.push(name)
+    else unavailable.push(name)
+  }
+
+  const daemons = sdk.Daemons.of(effects).addDaemon('primary', {
+    subcontainer,
     exec: {
       command: sdk.useEntrypoint(),
       env: daemonEnv(WEBUI_SECRET_KEY, await getUiOrigins(effects)),
@@ -82,6 +104,32 @@ export const main = sdk.setupMain(async ({ effects }) => {
             errorMessage: i18n('The web interface is not ready'),
           },
         ),
+    },
+    requires: [],
+  })
+
+  if (!granted.length) return daemons
+
+  return daemons.addHealthCheck('shared-volumes', {
+    ready: {
+      display: i18n('Shared Volumes'),
+      gracePeriod: 0,
+      trigger: sdk.trigger.onceTrigger,
+      fn: () =>
+        unavailable.length
+          ? {
+              result: 'failure',
+              message: i18n('Not available: ${names}', {
+                names: unavailable.join(', '),
+              }),
+            }
+          : {
+              result: 'success',
+              message: i18n('Available under ${path}: ${names}', {
+                path: sharedVolumesRoot,
+                names: mounted.join(', '),
+              }),
+            },
     },
     requires: [],
   })

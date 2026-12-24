@@ -56,7 +56,7 @@ Both changes target `/usr/local/bin/python`, the interpreter used by upstream's 
 
 ## Volume and Data Layout
 
-Two volumes, and one of them never enters a container.
+Two package-owned volumes, and one of them never enters a container.
 
 | Volume       | Mount Point         | Purpose                                                               |
 | ------------ | ------------------- | --------------------------------------------------------------------- |
@@ -64,6 +64,18 @@ Two volumes, and one of them never enters a container.
 | `startos`    | — (host side)       | `store.json`; never mounted into a container                          |
 
 **Mounting the volume hides something the image ships.** Open WebUI bakes a 265 MB model cache into `/app/backend/data/cache` — embedding models, Whisper, and tiktoken vocabularies — and the volume covers exactly that path, so on a fresh install all of it is invisible and every model would be re-fetched from HuggingFace on demand. A temporary container therefore mounts the same volume a second time out of the way and copies the cache across before anything else runs. It copies without overwriting, so a model you have since downloaded is left alone and later updates are a no-op.
+
+### Shared volumes
+
+Every StartOS shared volume granted to the service is mounted into `open-webui-sub` at `/mnt/volumes/<volume name>`, read-only or writable as granted. The mounts exist for code that runs in that container: the Local Machine (Open Terminal) and Python tools and functions. Open WebUI itself stores nothing there; `webui.db`, uploads and knowledge bases stay on `open-webui`, and nothing in a shared volume is indexed.
+
+- **Any change to a grant restarts Open WebUI**: granting, revoking, changing the access mode, renaming, or the volume going offline or coming back. A rename moves the path.
+- **An unavailable volume does not stop the service.** Its path is inaccessible and the `shared-volumes` check names it.
+- **Everything in the container runs as root**, so files created on a local or attached-drive volume belong to root. Files made with ordinary commands are world-readable; files the Local Machine's file tools create are mode `0600`, so another service running as a different user cannot read them until their mode is changed. Overwriting a file keeps its mode. A network share sets its own ownership and modes.
+- **There is no per-user boundary.** Any Open WebUI user who can use the Local Machine, or a tool that touches files, reaches every granted volume.
+- `/mnt/volumes` itself is container storage: anything written beside a mounted volume is lost on restart.
+
+The Local Machine still starts in `/app/backend/data/workspace`, on the package's own volume.
 
 ## File Models
 
@@ -199,21 +211,25 @@ This is the visible half of the never-overwrite rule: rather than reclaim a key 
 
 ## Health Checks
 
-One check, on the only daemon.
+Two checks, the second only while a shared volume is granted.
 
-| Check     | Displayed       | Method                          | Grace |
-| --------- | --------------- | ------------------------------- | ----- |
-| `primary` | "Web Interface" | `GET /health` on the local port | 2 min |
+| Check            | Displayed        | Method                                      | Grace |
+| ---------------- | ---------------- | ------------------------------------------- | ----- |
+| `primary`        | "Web Interface"  | `GET /health` on the local port             | 2 min |
+| `shared-volumes` | "Shared Volumes" | The outcome of mounting each granted volume | None  |
 
-**It is a request rather than a port probe, deliberately.** uvicorn binds the socket well before the FastAPI app finishes starting, so a port check would report ready while the app is still coming up. `/health` flips only when it is actually serving.
+**`primary` is a request rather than a port probe, deliberately.** uvicorn binds the socket well before the FastAPI app finishes starting, so a port check would report ready while the app is still coming up. `/health` flips only when it is actually serving.
 
 The two minutes of grace covers the model load. A failure after that is the app — most often a backend it cannot reach or a configuration value it rejects, both named in the service logs.
+
+`shared-volumes` is decided once per start and does not affect `primary`. A failure names each volume that could not be mounted: reconnect its drive or network share, and restart Open WebUI if StartOS has not already done so.
 
 ## Backups and Restore
 
 Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` — except the `<package>-public` directories under `startos`, where other services' published credentials are mounted, and the model and speech caches under `cache/`. No dump step.
 
 - **Included:** `webui.db` with every account, chat, and setting; uploaded documents and the vector store; and `store.json` with the session secret and the ownership records.
+- **Not included:** shared volumes, which StartOS backs up as separate items. A restored shared volume is a new volume with no grants, so give Open WebUI access to it again.
 - **Skipped during backup and restore:** the embedding and Whisper model caches, the tiktoken cache, and temporary speech and transcription files. Backing up again to the same target removes copies an older backup left there.
 - **Restore:** init copies the bundled models back from the image; other models need access to their download sources. The session secret and server-side session records are restored. Renewing a bound browser session still requires its key at the original origin. Backend addresses are re-resolved on the first start, so a backend that now sits on a different port is repaired rather than left broken.
 
@@ -245,6 +261,7 @@ subcontainers:
 volumes:
   open-webui: /app/backend/data
   startos: host side (store.json)
+shared_volumes: /mnt/volumes/<volume name> # every granted volume, read-only or writable as granted
 file_models:
   - store.json # Open WebUI's own config lives in webui.db, not a file
 startos_managed_env_vars:
@@ -273,4 +290,5 @@ tasks:
   - { action: reconnect-searxng, severity: important } # conditional, not install-time
 health_checks:
   - primary # displayed "Web Interface"; GET /health
+  - shared-volumes # displayed "Shared Volumes"; only while a shared volume is granted
 ```

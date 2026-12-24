@@ -11,6 +11,7 @@ export const manifest = setupManifest({
   donationUrl: null,
   description: i18n.description,
   volumes: ['open-webui', 'startos'],
+  sharedVolumes: true,
   images: {
     'open-webui': {
       source: {

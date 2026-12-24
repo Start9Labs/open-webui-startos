@@ -38,6 +38,9 @@ export const seedMounts = sdk.Mounts.of().mountVolume({
 
 export const sharedVolumesRoot = '/mnt/volumes'
 
+/** Linux's limit on one path component. StartOS accepts longer volume names. */
+export const folderNameMaxBytes = 255
+
 export const webuiDb = '/app/backend/data/webui.db'
 
 /** The enabled non-local Web UI origins. */

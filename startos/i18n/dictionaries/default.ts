@@ -60,6 +60,7 @@ const dict = {
   'Shared Volumes': 62,
   'Not available: ${names}': 63,
   'Available under ${path}: ${names}': 64,
+  '${name} (shorten the name)': 65,
 } as const
 
 export type I18nKey = keyof typeof dict

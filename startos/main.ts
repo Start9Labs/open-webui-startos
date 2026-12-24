@@ -3,6 +3,7 @@ import { i18n } from './i18n'
 import { sdk } from './sdk'
 import {
   daemonEnv,
+  folderNameMaxBytes,
   getUiOrigins,
   mainMounts,
   sharedVolumesRoot,
@@ -70,18 +71,20 @@ export const main = sdk.setupMain(async ({ effects }) => {
     'open-webui-sub',
   )
 
-  const mounted: string[] = []
   const unavailable: string[] = []
   // Granting, revoking, renaming or changing a shared volume re-runs main.
   const granted = await sdk.getSharedVolumes(effects).const()
   for (const { id, name, readonly } of granted) {
+    if (Buffer.byteLength(name) > folderNameMaxBytes) {
+      unavailable.push(i18n('${name} (shorten the name)', { name }))
+      continue
+    }
     const outcome = await subcontainer.tryMountSharedVolume({
       id,
       mountpoint: `${sharedVolumesRoot}/${name}`,
       readonly,
     })
-    if (outcome.kind === 'mounted') mounted.push(name)
-    else unavailable.push(name)
+    if (outcome.kind === 'unavailable') unavailable.push(name)
   }
 
   const daemons = sdk.Daemons.of(effects).addDaemon('primary', {
@@ -127,7 +130,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
               result: 'success',
               message: i18n('Available under ${path}: ${names}', {
                 path: sharedVolumesRoot,
-                names: mounted.join(', '),
+                names: granted.map(({ name }) => name).join(', '),
               }),
             },
     },

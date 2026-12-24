@@ -61,6 +61,7 @@ export default {
     62: 'Volúmenes compartidos',
     63: 'No disponibles: ${names}',
     64: 'Disponibles en ${path}: ${names}',
+    65: '${name} (acorta el nombre)',
   },
   de_DE: {
     0: 'Open WebUI wird gestartet!',
@@ -122,6 +123,7 @@ export default {
     62: 'Freigegebene Volumes',
     63: 'Nicht verfügbar: ${names}',
     64: 'Verfügbar unter ${path}: ${names}',
+    65: '${name} (Namen kürzen)',
   },
   pl_PL: {
     0: 'Uruchamianie Open WebUI!',
@@ -183,6 +185,7 @@ export default {
     62: 'Woluminy współdzielone',
     63: 'Niedostępne: ${names}',
     64: 'Dostępne w ${path}: ${names}',
+    65: '${name} (skróć nazwę)',
   },
   fr_FR: {
     0: "Démarrage d'Open WebUI !",
@@ -244,5 +247,6 @@ export default {
     62: 'Volumes partagés',
     63: 'Indisponibles : ${names}',
     64: 'Disponibles sous ${path} : ${names}',
+    65: '${name} (raccourcissez le nom)',
   },
 } satisfies Record<string, LangDict>

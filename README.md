@@ -111,11 +111,13 @@ A backend becomes a `running` dependency, at the minimum version `KNOWN_BACKENDS
 
 **Addresses are resolved over the LXC bridge and repaired when they move.** A backend install, uninstall, or port change re-runs the package's setup and heals the stored URL with a single restart; a routine dependency update, where the assigned port does not change, restarts nothing.
 
-**Open Terminal connects itself.** Once it is installed, Open WebUI restarts and adds it to its own machine list, `machines.connections` in `webui.db`, under the fixed id `startos-open-terminal`. The package owns that entry's URL and API key and re-asserts both on every start, so a moved port, a rotated key or a reinstalled Open Terminal needs one automatic restart and nothing from the user. Its name, on/off switch, access grants and other settings belong to the user and are kept, as is every other machine in the list.
+**Open Terminal connects itself.** Once it is installed, Open WebUI restarts and adds it to its own machine list, `machines.connections` in `webui.db`, under the fixed id `startos-open-terminal`. The package owns that entry's URL and API key and restores both on every start and after any change to them, so a rotated key or a reinstalled Open Terminal needs one automatic restart and nothing from the user. Its name, on/off switch, access grants and other settings belong to the user and are kept, as is every other machine in the list.
+
+**The entry's URL is always `http://127.0.0.1:8001`,** a relay inside this package that forwards to Open Terminal's current bridge address. Open WebUI's settings page saves every machine address it was opened with and connects to them at once, so a tab left open could otherwise bring back a bridge port that has since gone to another service. The relay runs only while Open Terminal is installed and its key can be read; at other times the address refuses connections.
 
 - **Access:** the machine starts switched on, and only Open WebUI admins can use it until one grants others access. That is upstream's behavior for a machine with no access grants.
 - **Turning it off:** use its switch in Open WebUI under **Settings → Integrations**. Deleting it there lasts only until the next start while Open Terminal is installed.
-- **While its address or key is unavailable,** the entry has no URL or key. Its switch, access grants and other settings are kept for reconnection. After an uninstall, the user can delete it.
+- **After an uninstall,** the entry stays, with nothing behind its address, so a reinstall gets its settings back. The user can delete it.
 
 **Published keys are read from a dependency's `public` volume,** mounted afresh on each read, so a reinstalled dependency's new key replaces the old one.
 
@@ -208,7 +210,7 @@ This is the visible half of the never-overwrite rule: rather than reclaim a key 
 
 ## Health Checks
 
-One check, on the only daemon.
+One check, on the Open WebUI daemon. The Open Terminal relay runs alongside it with no displayed check.
 
 | Check     | Displayed       | Method                          | Grace |
 | --------- | --------------- | ------------------------------- | ----- |
@@ -230,7 +232,7 @@ Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` —
 
 1. **Environment variables cannot change a setting after the first launch.** Upstream reads PersistentConfig keys from the environment only while no row exists, which is why this package writes to `webui.db`.
 2. **Both backend types start disabled** and the provider list starts empty, unlike upstream.
-3. **The address and key of this server's Open Terminal are managed by StartOS.** Changing them in Open WebUI, or saving from a settings page that was open before they changed, restarts Open WebUI within seconds to put the current values back.
+3. **The address and key of this server's Open Terminal are managed by StartOS.** Changing either in Open WebUI, or saving from a settings page that was open before the key changed, restarts Open WebUI within seconds to restore them.
 4. **Community sharing starts off.** The version-update check and admin analytics are disabled.
 5. **The Runtimes installer is disabled** for local and SSH targets. StartOS does not supervise Open WebUI-managed runtimes. Files a local runtime writes outside the data volume do not survive container replacement.
 6. **The first account created is the administrator**, and no credential is generated for you.

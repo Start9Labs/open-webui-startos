@@ -1,3 +1,4 @@
+import * as net from 'node:net'
 import { T } from '@start9labs/start-sdk'
 import {
   apiHostId as openTerminalHostId,
@@ -12,12 +13,21 @@ import { ConfigMap, watchConfig, writeConfig } from './webuiConfig'
  * it shares with the machines users add. The package owns only the URL and key
  * of the entry whose id is `ON_SERVER_ID`; every other field, and every other
  * entry, belongs to the user.
+ *
+ * The stored URL must stay constant. Open WebUI's settings page saves its whole
+ * machine list and dials every address in it at once, so a tab left open could
+ * bring back a bridge port that now belongs to another service. The URL is a
+ * loopback relay that only this package points anywhere.
  */
 
 export const OPEN_TERMINAL_PACKAGE_ID = 'open-terminal'
 
 /** Stored in users' databases: changing it orphans their connection. */
 const ON_SERVER_ID = 'startos-open-terminal'
+
+export const RELAY_PORT = 8001
+
+const RELAY_URL = `http://127.0.0.1:${RELAY_PORT}`
 
 const CONNECTIONS_KEY = 'machines.connections'
 
@@ -64,10 +74,11 @@ export async function usesOpenTerminal(effects: T.Effects): Promise<boolean> {
 }
 
 /** No access grants leaves the machine to Open WebUI's admins. */
-const newOnServer = (at: { url: string; key: string }): Connection => ({
+const newOnServer = (key: string): Connection => ({
   id: ON_SERVER_ID,
   name: 'Open Terminal',
-  ...at,
+  url: RELAY_URL,
+  key,
   path: '/openapi.json',
   auth_type: 'bearer',
   enabled: true,
@@ -77,33 +88,74 @@ const newOnServer = (at: { url: string; key: string }): Connection => ({
 })
 
 /**
- * Call before starting Open WebUI. An unavailable Open Terminal keeps its
- * machine settings but exposes neither its last URL nor its last key.
- *
- * Open WebUI's settings page saves its whole machine list, so a tab left open
- * across a change writes the old URL and key back. That re-runs the caller.
+ * Register this server's Open Terminal, or restore its URL and key. Call before
+ * starting Open WebUI. Returns the bridge address to relay to, or null while
+ * Open Terminal is unavailable, which leaves its entry as it is.
  */
-export async function syncOpenTerminal(effects: T.Effects): Promise<void> {
+export async function syncOpenTerminal(
+  effects: T.Effects,
+): Promise<string | null> {
   const address = await openTerminalAddress(effects)
-  const key = address
-    ? await readPublicApiKey(effects, OPEN_TERMINAL_PACKAGE_ID, 'const')
-    : null
-  if (address && !key) {
+  if (!address) return null
+  const key = await readPublicApiKey(effects, OPEN_TERMINAL_PACKAGE_ID, 'const')
+  if (!key) {
     console.warn('Could not read the API key Open Terminal publishes')
+    return null
   }
-  const live =
-    address && key ? { url: `http://${address}`, key } : { url: '', key: '' }
-  const isLive = (c: Connection) => c.url === live.url && c.key === live.key
+  const isCurrent = (c: Connection) => c.url === RELAY_URL && c.key === key
 
   const { connections, onServer } = await readMachines(effects, (m) => m).once()
-  if (onServer ? !isLive(onServer) : live.url) {
+  if (!onServer || !isCurrent(onServer)) {
     await writeConfig(effects, {
       [CONNECTIONS_KEY]: onServer
-        ? connections.map((c) => (c === onServer ? { ...c, ...live } : c))
-        : [...connections, newOnServer(live)],
+        ? connections.map((c) =>
+            c === onServer ? { ...c, url: RELAY_URL, key } : c,
+          )
+        : [...connections, newOnServer(key)],
     })
   }
 
-  // A deleted entry counts as unchanged: it returns at the next start.
-  await readMachines(effects, (m) => !m.onServer || isLive(m.onServer)).const()
+  // Re-runs the caller when a stale settings page brings an old key back. A
+  // deleted entry counts as current: it returns at the next start.
+  await readMachines(
+    effects,
+    (m) => !m.onServer || isCurrent(m.onServer),
+  ).const()
+  return address
+}
+
+/** Relays the loopback port to a `host:port` until aborted. */
+export function relayOpenTerminal(
+  address: string,
+  abort: AbortSignal,
+): Promise<null> {
+  const { hostname, port } = new URL(`http://${address}`)
+  const sockets = new Set<net.Socket>()
+  const server = net.createServer((client) => {
+    const upstream = net.connect(Number(port), hostname)
+    for (const [socket, peer] of [
+      [client, upstream],
+      [upstream, client],
+    ]) {
+      sockets.add(socket)
+      socket.setNoDelay(true)
+      socket.pipe(peer)
+      socket.on('error', () => socket.destroy())
+      socket.on('close', () => {
+        sockets.delete(socket)
+        peer.destroy()
+      })
+    }
+  })
+  return new Promise((resolve, reject) => {
+    server.on('error', reject)
+    server.on('close', () => resolve(null))
+    const stop = () => {
+      server.close()
+      for (const socket of sockets) socket.destroy()
+    }
+    if (abort.aborted) return stop()
+    abort.addEventListener('abort', stop, { once: true })
+    server.listen(RELAY_PORT, '127.0.0.1')
+  })
 }

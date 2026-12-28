@@ -45,7 +45,7 @@ If both the password and authenticator are lost, run **Reset Admin Password firs
 
 ### Open Terminal
 
-Open Terminal on this server appears in Open WebUI under **Settings → Integrations**, in **Machines**. Its address and API key are kept up to date for you, so leave those alone. To stop using it, turn it off there. If you delete it instead, it comes back the next time Open WebUI starts.
+Open Terminal on this server appears in Open WebUI under **Settings → Integrations**, in **Machines**. Its address and API key are kept up to date for you, so leave those alone. To stop using it, turn it off there. If you delete it instead, it comes back when Open WebUI next starts with Open Terminal available.
 
 Only admins can use it at first. To let others in, edit the machine and choose who has access. Give access only to people you trust: whoever has it can run commands, and workspaces do not protect users' files from each other.
 

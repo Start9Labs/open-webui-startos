@@ -201,7 +201,7 @@ export async function detectInstalled(
 
 // --- Reading the API keys a dependency publishes on its `public` volume -----
 
-const credentialsShape = z.looseObject({ apiKey: z.string() })
+const credentialsShape = z.looseObject({ apiKey: z.string().optional() })
 
 /**
  * Read the API key a dependency publishes, or `null` if it isn't available
@@ -220,7 +220,12 @@ export async function readPublicApiKey(
 ): Promise<string | null> {
   const mountPoint = sdk.volumes.startos.subpath(`${packageId}-${mode}-public`)
   try {
-    if (!(await effects.getInstalledPackages()).includes(packageId)) return null
+    const publishesCredentials = sdk.getServiceManifest(
+      effects,
+      packageId,
+      (manifest) => manifest?.volumes.includes('public') ?? false,
+    )
+    if (!(await publishesCredentials[mode]())) return null
     await fs.mkdir(mountPoint, { recursive: true })
     await effects.mount({
       location: mountPoint,

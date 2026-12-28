@@ -91,7 +91,7 @@ That splits the settings into three groups:
 
 **Seeded once at install** and yours from then on: both backend types start disabled, the OpenAI provider arrays start empty, community sharing is off, and the search engine is set to SearXNG. Upstream defaults both backend types to enabled, which would have Open WebUI dialling backends nobody selected. The empty arrays matter for a subtler reason: with no OpenAI base URL in the environment, upstream substitutes its own hosted endpoint and stores that, which would then show up as a pre-filled provider on every fresh install.
 
-**Reconciled on every start** — the SearXNG web-search endpoint, and the address and key of this server's Open Terminal (see [Dependencies](#dependencies)). The SearXNG endpoint's correct value changes under you when SearXNG is installed, when its assigned bridge port moves, or when SearXNG rotates the key it publishes for dependents, so the package re-asserts it. That key rides in the URL as Basic credentials (`dependent:<key>@`), because SearXNG's password gate also covers the internal address. **A value you have changed by hand is never overwritten**; instead the package raises a task rather than fighting you for the key.
+**Reconciled on every start** — the SearXNG web-search endpoint and the address and key of this server's Open Terminal (see [Dependencies](#dependencies)). SearXNG's key rides in the URL as Basic credentials (`dependent:<key>@`), because its password gate also covers the internal address. If you edit the search URL by hand, the package raises a task rather than overwriting it.
 
 ## Dependencies
 
@@ -115,7 +115,7 @@ A backend becomes a `running` dependency, at the minimum version `KNOWN_BACKENDS
 
 - **Access:** the machine starts switched on, and only Open WebUI admins can use it until one grants others access. That is upstream's behavior for a machine with no access grants.
 - **Turning it off:** use its switch in Open WebUI under **Settings → Integrations**. Deleting it there lasts only until the next start while Open Terminal is installed.
-- **After an uninstall,** the entry stays, unreachable, so a reinstall gets its settings back. The user can delete it.
+- **While its address or key is unavailable,** the entry has no URL or key. Its switch, access grants and other settings are kept for reconnection. After an uninstall, the user can delete it.
 
 **Published keys are read from a dependency's `public` volume,** mounted afresh on each read, so a reinstalled dependency's new key replaces the old one.
 
@@ -230,7 +230,7 @@ Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` —
 
 1. **Environment variables cannot change a setting after the first launch.** Upstream reads PersistentConfig keys from the environment only while no row exists, which is why this package writes to `webui.db`.
 2. **Both backend types start disabled** and the provider list starts empty, unlike upstream.
-3. **A setting you change by hand is never overwritten** — the package raises a task instead. The exception is the address and key of this server's Open Terminal, which are re-asserted on every start.
+3. **The address and key of this server's Open Terminal are managed by StartOS.** Edits to those fields are overwritten on the next start.
 4. **Community sharing starts off.** The version-update check and admin analytics are disabled.
 5. **The Runtimes installer is disabled** for local and SSH targets. StartOS does not supervise Open WebUI-managed runtimes. Files a local runtime writes outside the data volume do not survive container replacement.
 6. **The first account created is the administrator**, and no credential is generated for you.

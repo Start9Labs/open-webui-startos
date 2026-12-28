@@ -77,20 +77,21 @@ const newOnServer = (at: { url: string; key: string }): Connection => ({
 })
 
 /**
- * Register this server's Open Terminal, or bring its URL and key up to date.
- * Call from setupMain, before the daemon starts. An uninstalled Open Terminal
- * leaves its entry in place, keeping its settings for a reinstall.
+ * Call before starting Open WebUI. An unavailable Open Terminal keeps its
+ * machine settings but exposes neither its last URL nor its last key.
  */
 export async function syncOpenTerminal(effects: T.Effects): Promise<void> {
   const address = await openTerminalAddress(effects)
-  if (!address) return
-  const key = await readPublicApiKey(effects, OPEN_TERMINAL_PACKAGE_ID, 'const')
-  if (!key) {
+  const key = address
+    ? await readPublicApiKey(effects, OPEN_TERMINAL_PACKAGE_ID, 'const')
+    : null
+  if (address && !key) {
     console.warn('Could not read the API key Open Terminal publishes')
-    return
   }
-  const at = { url: `http://${address}`, key }
   const { connections, onServer } = await readMachines(effects, (m) => m).once()
+  const endpoint = address && key ? { url: `http://${address}`, key } : null
+  if (!onServer && !endpoint) return
+  const at = endpoint ?? { url: '', key: '' }
   if (onServer?.url === at.url && onServer.key === at.key) return
   await writeConfig(effects, {
     [CONNECTIONS_KEY]: onServer

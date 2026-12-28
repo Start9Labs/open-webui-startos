@@ -57,6 +57,20 @@ const dict = {
   'Tune how Open WebUI remembers things about you between chats: whether the model updates memories by itself, how often, and how much memory goes into each chat.': 59,
   "Open WebUI hasn't been set up yet. Start the service, open the Web UI, and register the first account (which becomes the admin) before changing memory settings.": 60,
   'Memory settings saved. They apply to the next chat message, with no restart.': 61,
+  'Configure Open Terminal': 62,
+  'Give your models a computer: connect Open Terminal on this server, or Open Terminal servers elsewhere.': 63,
+  'Connect Open Terminal on this server': 64,
+  'Lets your models run commands and work with files in the Open Terminal service on this server. Its address and API key are filled in and kept up to date for you.': 65,
+  'Install Open Terminal on this server to connect it.': 66,
+  'Other Open Terminal servers': 67,
+  'Open Terminal servers running somewhere else. Removing one here removes it from Open WebUI.': 68,
+  Name: 69,
+  'What Open WebUI calls this machine. Leave blank to use its address.': 70,
+  'The address of the Open Terminal server.': 71,
+  'The API key of that Open Terminal server.': 72,
+  "Open WebUI hasn't been set up yet. Start the service, open the Web UI, and register the first account (which becomes the admin) before connecting Open Terminal.": 73,
+  'Open Terminal could not be reached. Make sure it is installed on this server and up to date, then try again.': 74,
+  'Open WebUI is restarting. Only admins can use a newly added machine. To let others use it, edit the machine in Open WebUI under Settings → Integrations.': 75,
 } as const
 
 export type I18nKey = keyof typeof dict

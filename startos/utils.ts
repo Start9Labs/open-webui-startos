@@ -8,13 +8,25 @@ export const uiHostId = 'ui-multi'
 export const uiInterfaceId = 'ui'
 
 /** Persisted dependency URLs keep the bridge IP spelling across SDK updates. */
-export async function toStoredBridgeAddress(
+async function toStoredBridgeAddress(
   effects: T.Effects,
   address: string | null,
 ): Promise<string | null> {
   if (address === null) return null
   const port = address.slice(address.lastIndexOf(':') + 1)
   return `${await sdk.getOsIp(effects)}:${port}`
+}
+
+/** A binding's `host:port` on the bridge, or null when the package isn't installed. */
+export async function resolveBridgeAddress(
+  effects: T.Effects,
+  binding: { packageId: string; hostId: string; internalPort: number },
+  mode: 'const' | 'once',
+): Promise<string | null> {
+  const address = await sdk.host
+    .getBridgeAddress(effects, { ...binding, ssl: false })
+    [mode]()
+  return toStoredBridgeAddress(effects, address)
 }
 
 export const mainMounts = sdk.Mounts.of().mountVolume({

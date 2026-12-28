@@ -1,73 +1,43 @@
 import { VersionInfo, IMPOSSIBLE } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.14.3:0',
+  version: '0.14.3:1',
   releaseNotes: {
-    en_US: `Updated Open WebUI to 0.14.3.
+    en_US: `**New**
+
+- Give your models a computer: the new **Configure Open Terminal** action connects Open WebUI to the Open Terminal service on this server, or to Open Terminal servers elsewhere. Your models can then run commands, work with files, browse the web and use a desktop
 
 **Fixes**
 
-- If your session expires while a chat is open, signing back in returns you to that chat
-- Signing out and back in, or reloading a tab, no longer leaves other tabs stuck on the sign-in page or blank
-- Improved accessibility for screen readers and in Accessibility Mode
+- If you reinstall a connected service such as vLLM, llama.cpp or SearXNG, Open WebUI now picks up its new API key instead of failing to connect`,
+    es_ES: `**Novedades**
 
-**Security**
-
-- Fixes security vulnerabilities; upstream recommends updating as soon as possible
-
-[Full release notes](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)`,
-    es_ES: `Open WebUI actualizado a 0.14.3.
+- Dales un ordenador a tus modelos: la nueva acción **Configurar Open Terminal** conecta Open WebUI al servicio Open Terminal de este servidor o a servidores de Open Terminal en otros lugares. Así tus modelos pueden ejecutar comandos, trabajar con archivos, navegar por la web y usar un escritorio
 
 **Correcciones**
 
-- Si la sesión caduca con un chat abierto, al volver a iniciar sesión regresa a ese chat
-- Cerrar sesión y volver a entrar, o recargar una pestaña, ya no deja otras pestañas bloqueadas en la página de inicio de sesión ni en blanco
-- Mejor accesibilidad con lectores de pantalla y en el Modo de accesibilidad
+- Si reinstalas un servicio conectado como vLLM, llama.cpp o SearXNG, Open WebUI ahora obtiene su nueva clave de API en lugar de no poder conectarse`,
+    de_DE: `**Neu**
 
-**Seguridad**
-
-- Corrige vulnerabilidades de seguridad; el proyecto recomienda actualizar cuanto antes
-
-[Notas completas de la versión](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)`,
-    de_DE: `Open WebUI auf 0.14.3 aktualisiert.
+- Gib deinen Modellen einen Computer: Die neue Aktion **Open Terminal konfigurieren** verbindet Open WebUI mit dem Open-Terminal-Dienst auf diesem Server oder mit Open-Terminal-Servern an anderen Orten. Deine Modelle können dann Befehle ausführen, mit Dateien arbeiten, im Web surfen und einen Desktop bedienen
 
 **Fehlerbehebungen**
 
-- Läuft die Sitzung bei geöffnetem Chat ab, führt die erneute Anmeldung zu diesem Chat zurück
-- Ab- und erneutes Anmelden oder das Neuladen eines Tabs lässt andere Tabs nicht mehr auf der Anmeldeseite hängen oder leer
-- Verbesserte Barrierefreiheit für Screenreader und im Barrierefreiheitsmodus
+- Wenn du einen verbundenen Dienst wie vLLM, llama.cpp oder SearXNG neu installierst, übernimmt Open WebUI jetzt dessen neuen API-Schlüssel, statt keine Verbindung mehr herstellen zu können`,
+    pl_PL: `**Nowości**
 
-**Sicherheit**
-
-- Behebt Sicherheitslücken; das Projekt empfiehlt, so bald wie möglich zu aktualisieren
-
-[Vollständige Versionshinweise](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)`,
-    pl_PL: `Zaktualizowano Open WebUI do wersji 0.14.3.
+- Daj swoim modelom komputer: nowa akcja **Konfiguruj Open Terminal** łączy Open WebUI z usługą Open Terminal na tym serwerze lub z serwerami Open Terminal w innych miejscach. Modele mogą wtedy uruchamiać polecenia, pracować z plikami, przeglądać internet i korzystać z pulpitu
 
 **Poprawki**
 
-- Gdy sesja wygaśnie przy otwartym czacie, ponowne zalogowanie wraca do tego czatu
-- Wylogowanie i ponowne zalogowanie lub przeładowanie karty nie pozostawia już innych kart na stronie logowania ani pustych
-- Lepsza dostępność dla czytników ekranu i w Trybie dostępności
+- Po ponownej instalacji połączonej usługi, takiej jak vLLM, llama.cpp lub SearXNG, Open WebUI pobiera teraz jej nowy klucz API, zamiast tracić połączenie`,
+    fr_FR: `**Nouveautés**
 
-**Bezpieczeństwo**
-
-- Usuwa luki bezpieczeństwa; twórcy zalecają jak najszybszą aktualizację
-
-[Pełne informacje o wydaniu](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)`,
-    fr_FR: `Open WebUI mis à jour vers 0.14.3.
+- Donnez un ordinateur à vos modèles : la nouvelle action **Configurer Open Terminal** connecte Open WebUI au service Open Terminal de ce serveur, ou à des serveurs Open Terminal situés ailleurs. Vos modèles peuvent alors exécuter des commandes, travailler sur des fichiers, naviguer sur le web et utiliser un bureau
 
 **Corrections**
 
-- Si la session expire alors qu'une discussion est ouverte, la reconnexion ramène à cette discussion
-- Se déconnecter puis se reconnecter, ou recharger un onglet, ne laisse plus les autres onglets bloqués sur la page de connexion ou vides
-- Accessibilité améliorée pour les lecteurs d'écran et en Mode accessibilité
-
-**Sécurité**
-
-- Corrige des failles de sécurité ; le projet recommande de mettre à jour au plus vite
-
-[Notes de version complètes](https://github.com/open-webui/open-webui/releases/tag/v0.14.3)`,
+- Si vous réinstallez un service connecté comme vLLM, llama.cpp ou SearXNG, Open WebUI récupère désormais sa nouvelle clé API au lieu de ne plus pouvoir s'y connecter`,
   },
   migrations: {
     up: async ({ effects }) => {},

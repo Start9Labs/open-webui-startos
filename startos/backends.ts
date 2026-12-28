@@ -1,7 +1,7 @@
 import * as fs from 'node:fs/promises'
 import { FileHelper, T, z } from '@start9labs/start-sdk'
 import { sdk } from './sdk'
-import { toStoredBridgeAddress } from './utils'
+import { resolveBridgeAddress } from './utils'
 import {
   apiHostId as ollamaHostId,
   port as ollamaPort,
@@ -171,15 +171,11 @@ export async function resolveBaseUrl(
   b: KnownBackend,
   mode: 'const' | 'once',
 ): Promise<string | null> {
-  const bridgeAddress = await sdk.host
-    .getBridgeAddress(effects, {
-      packageId: b.id,
-      hostId: b.hostId,
-      internalPort: b.internalPort,
-      ssl: false,
-    })
-    [mode]()
-  const addr = await toStoredBridgeAddress(effects, bridgeAddress)
+  const addr = await resolveBridgeAddress(
+    effects,
+    { packageId: b.id, hostId: b.hostId, internalPort: b.internalPort },
+    mode,
+  )
   return addr === null ? null : `http://${addr}${b.pathSuffix}`
 }
 
@@ -208,64 +204,38 @@ export async function detectInstalled(
 const credentialsShape = z.looseObject({ apiKey: z.string() })
 
 /**
- * Stable host path where we bind-mount a dependency's `public` volume. Lives
- * under our own `startos` SDK volume so it persists with the package and
- * doesn't pollute the host filesystem.
- */
-function publicMountPoint(packageId: string): string {
-  return sdk.volumes.startos.subpath(`${packageId}-public`)
-}
-
-export function publicCredentialsFile(packageId: string) {
-  return FileHelper.json(
-    `${publicMountPoint(packageId)}/credentials.json`,
-    credentialsShape,
-  )
-}
-
-/**
- * Bind-mount `<packageId>:public` read-only so we can read the credentials
- * file it publishes. Skipped when the file is already readable: mounting again
- * unmounts first, pulling the file out from under a `.const()` watcher.
- */
-export async function ensurePublicMounted(
-  effects: T.Effects,
-  packageId: string,
-): Promise<void> {
-  const mountPoint = publicMountPoint(packageId)
-  const mounted = await fs.access(`${mountPoint}/credentials.json`).then(
-    () => true,
-    () => false,
-  )
-  if (mounted) return
-  if (!(await effects.getInstalledPackages()).includes(packageId))
-    throw new Error(`${packageId} is not installed`)
-  await fs.mkdir(mountPoint, { recursive: true })
-  await effects.mount({
-    location: mountPoint,
-    target: {
-      packageId,
-      volumeId: 'public',
-      subpath: null,
-      readonly: true,
-      idmap: [],
-    },
-  })
-}
-
-/**
  * Read the API key a dependency publishes, or `null` if it isn't available
  * (package too old to publish one, not installed, file missing, or a key not
  * generated yet, which some packages publish as `''`).
+ *
+ * Every call mounts the volume afresh: after a reinstall the old mount still
+ * reads, but holds the deleted volume's key. Mounting ends a `.const()` watch
+ * on the same path, so each mode has its own. The `-public` suffix is what
+ * keeps both out of our backups.
  */
 export async function readPublicApiKey(
   effects: T.Effects,
   packageId: string,
   mode: 'const' | 'once' = 'once',
 ): Promise<string | null> {
+  const mountPoint = sdk.volumes.startos.subpath(`${packageId}-${mode}-public`)
   try {
-    await ensurePublicMounted(effects, packageId)
-    const read = publicCredentialsFile(packageId).read((c) => c.apiKey)
+    if (!(await effects.getInstalledPackages()).includes(packageId)) return null
+    await fs.mkdir(mountPoint, { recursive: true })
+    await effects.mount({
+      location: mountPoint,
+      target: {
+        packageId,
+        volumeId: 'public',
+        subpath: null,
+        readonly: true,
+        idmap: [],
+      },
+    })
+    const read = FileHelper.json(
+      `${mountPoint}/credentials.json`,
+      credentialsShape,
+    ).read((c) => c.apiKey)
     return (
       (await (mode === 'const' ? read.const(effects) : read.once())) || null
     )

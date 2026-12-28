@@ -1,15 +1,12 @@
 import { T } from '@start9labs/start-sdk'
 import {
-  ensurePublicMounted,
   KNOWN_BACKENDS,
   KNOWN_OPENAI,
-  publicCredentialsFile,
   readPublicApiKey,
   ResolvedBaseUrls,
 } from './backends'
 import { storeJson } from './fileModels/store.json'
-import { sdk } from './sdk'
-import { toStoredBridgeAddress } from './utils'
+import { resolveBridgeAddress } from './utils'
 import {
   adminExists,
   ConfigMap,
@@ -58,16 +55,16 @@ export async function resolveManagedContext(
   effects: T.Effects,
   mode: 'const' | 'once',
 ): Promise<ManagedContext> {
-  const bridgeAddress = await sdk.host
-    .getBridgeAddress(effects, {
-      packageId: SEARXNG_PACKAGE_ID,
-      hostId: searxngHostId,
-      internalPort: searxngUiPort,
-      ssl: false,
-    })
-    [mode]()
   return {
-    searxng: await toStoredBridgeAddress(effects, bridgeAddress),
+    searxng: await resolveBridgeAddress(
+      effects,
+      {
+        packageId: SEARXNG_PACKAGE_ID,
+        hostId: searxngHostId,
+        internalPort: searxngUiPort,
+      },
+      mode,
+    ),
     searxngKey: await readPublicApiKey(effects, SEARXNG_PACKAGE_ID, mode),
   }
 }
@@ -234,15 +231,7 @@ export async function syncBackendState(
     // this start would keep its old key until the next one.
     const idx = urls.indexOf(bUrl)
     if (idx < 0) continue
-    let freshKey: string | null = null
-    try {
-      await ensurePublicMounted(effects, b.id)
-      freshKey = await publicCredentialsFile(b.id)
-        .read((c) => c.apiKey)
-        .once()
-    } catch {
-      freshKey = null
-    }
+    const freshKey = await readPublicApiKey(effects, b.id)
     if (!freshKey && b.keyRequired) {
       throw new Error(
         `${b.title} backend is enabled but its API key could not be read ` +

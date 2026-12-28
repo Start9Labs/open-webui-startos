@@ -1,6 +1,7 @@
 import { T } from '@start9labs/start-sdk'
 import { sdk } from './sdk'
 import { KNOWN_BY_ID, resolveBaseUrls } from './backends'
+import { machinesConfig, OPEN_TERMINAL_PACKAGE_ID } from './machines'
 import { webuiConfig } from './webuiConfig'
 
 const depOllamaDescription = {
@@ -81,6 +82,19 @@ const depSearxngDescription = {
     "Métamoteur de recherche respectueux de la vie privée. Installez-le pour fournir à Open WebUI un backend de recherche web auto-hébergé ; activez la recherche web dans le panneau d'administration d'Open WebUI après l'installation.",
 }
 
+const depOpenTerminalDescription = {
+  en_US:
+    'Optional: a computer your models can run commands and work with files on. Connect it via the Configure Open Terminal action.',
+  es_ES:
+    'Opcional: un ordenador en el que tus modelos ejecutan comandos y trabajan con archivos. Conéctalo mediante la acción Configurar Open Terminal.',
+  de_DE:
+    'Optional: ein Computer, auf dem deine Modelle Befehle ausführen und mit Dateien arbeiten. Über die Aktion „Open Terminal konfigurieren“ verbinden.',
+  pl_PL:
+    'Opcjonalnie: komputer, na którym Twoje modele uruchamiają polecenia i pracują z plikami. Połącz w akcji Konfiguruj Open Terminal.',
+  fr_FR:
+    "Optionnel : un ordinateur où vos modèles exécutent des commandes et travaillent sur des fichiers. Connectez-le via l'action Configurer Open Terminal.",
+}
+
 // Enabled while Open WebUI's own config points at the backend's bridge address.
 const connected =
   (id: string) =>
@@ -140,6 +154,20 @@ export const dependencies = sdk.Dependencies.of()
       depMapleProxyDescription,
       'https://raw.githubusercontent.com/Start9-Community/maple-proxy-startos/master/icon.png',
     ),
+  )
+  .addDependency(
+    sdk.Dependency.optional(OPEN_TERMINAL_PACKAGE_ID, {
+      description: depOpenTerminalDescription,
+      metadata: {
+        title: 'Open Terminal',
+        icon: 'https://raw.githubusercontent.com/Start9Labs/open-terminal-startos/master/icon.png',
+      },
+      versionRange: '>=0.19.4:0',
+      kind: 'running',
+      healthChecks: ['primary'],
+      enabled: async ({ effects }) =>
+        (await machinesConfig.read(effects).const()).onServerConnected,
+    }),
   )
   .addDependency(
     sdk.Dependency.optional('searxng', {

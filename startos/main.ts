@@ -9,6 +9,7 @@ import {
   SEARXNG_QUERY_URL_KEY,
   syncBackendState,
 } from './managedConfig'
+import { syncOnServerMachine } from './machines'
 import { reconnectSearxng } from './actions/reconnectSearxng'
 
 export const main = sdk.setupMain(async ({ effects }) => {
@@ -25,6 +26,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // install/uninstall/port-change heals with a single main restart, and a plain
   // dependency update (assigned port unchanged) never restarts.
   await syncBackendState(effects, await resolveBaseUrls(effects, 'const'))
+
+  await syncOnServerMachine(effects)
 
   // Re-assert the config values whose correct setting can change under the
   // user. `.const()` on the dependency addresses is what makes this reactive:

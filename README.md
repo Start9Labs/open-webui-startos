@@ -91,24 +91,29 @@ That splits the settings into three groups:
 
 **Seeded once at install** and yours from then on: both backend types start disabled, the OpenAI provider arrays start empty, community sharing is off, and the search engine is set to SearXNG. Upstream defaults both backend types to enabled, which would have Open WebUI dialling backends nobody selected. The empty arrays matter for a subtler reason: with no OpenAI base URL in the environment, upstream substitutes its own hosted endpoint and stores that, which would then show up as a pre-filled provider on every fresh install.
 
-**Reconciled on every start** — currently the SearXNG web-search endpoint. Its correct value changes under you when SearXNG is installed, when its assigned bridge port moves, or when SearXNG rotates the key it publishes for dependents, so the package re-asserts it. That key rides in the URL as Basic credentials (`dependent:<key>@`), because SearXNG's password gate also covers the internal address. **A value you have changed by hand is never overwritten**; instead the package raises a task rather than fighting you for the key.
+**Reconciled on every start** — the SearXNG web-search endpoint, and the address and key of a connected Open Terminal (see [Dependencies](#dependencies)). The SearXNG endpoint's correct value changes under you when SearXNG is installed, when its assigned bridge port moves, or when SearXNG rotates the key it publishes for dependents, so the package re-asserts it. That key rides in the URL as Basic credentials (`dependent:<key>@`), because SearXNG's password gate also covers the internal address. **A value you have changed by hand is never overwritten**; instead the package raises a task rather than fighting you for the key.
 
 ## Dependencies
 
-Six optional packages, and **which ones are declared follows what is actually wired up** rather than what is installed.
+Seven optional packages, and **which ones are declared follows what is actually wired up** rather than what is installed.
 
-| Dependency    | Role                                                   |
-| ------------- | ------------------------------------------------------ |
-| `ollama`      | Local LLMs over Ollama's native API                    |
-| `vllm`        | Local LLMs over an OpenAI-compatible API               |
-| `llama-cpp`   | Local GGUF models over an OpenAI-compatible API        |
-| `strata`      | A local model on an NVIDIA GPU, OpenAI-compatible API  |
-| `maple-proxy` | Maple's privacy-preserving OpenAI-compatible inference |
-| `searxng`     | A self-hosted web-search backend                       |
+| Dependency      | Role                                                              |
+| --------------- | ----------------------------------------------------------------- |
+| `ollama`        | Local LLMs over Ollama's native API                               |
+| `vllm`          | Local LLMs over an OpenAI-compatible API                          |
+| `llama-cpp`     | Local GGUF models over an OpenAI-compatible API                   |
+| `strata`        | A local model on an NVIDIA GPU, OpenAI-compatible API             |
+| `maple-proxy`   | Maple's privacy-preserving OpenAI-compatible inference            |
+| `open-terminal` | A Linux machine for models to run commands and work with files on |
+| `searxng`       | A self-hosted web-search backend                                  |
 
-A backend becomes a `running` dependency, at the minimum version `KNOWN_BACKENDS` names, once you select it in Configure Backends, and stops being one when you deselect it. SearXNG is listed but never declared: web search reaches it whenever it is installed. Nothing here is required, and Open WebUI runs perfectly well pointed only at a remote provider you configure yourself.
+A backend becomes a `running` dependency, at the minimum version `KNOWN_BACKENDS` names, once you select it in Configure Backends, and stops being one when you deselect it. Open Terminal works the same way through Configure Open Terminal. SearXNG is listed but never declared: web search reaches it whenever it is installed. Nothing here is required, and Open WebUI runs perfectly well pointed only at a remote provider you configure yourself.
 
 **Addresses are resolved over the LXC bridge and repaired when they move.** A backend install, uninstall, or port change re-runs the package's setup and heals the stored URL with a single restart; a routine dependency update, where the assigned port does not change, restarts nothing.
+
+**Open Terminal is one entry in Open WebUI's own machine list,** `machines.connections` in `webui.db`, found by its fixed id, `startos-open-terminal`. The package owns that entry's URL and API key and rewrites both on start, so a moved port, a rotated key or a reinstalled Open Terminal needs one automatic restart and nothing from the user. Its name, access grants and other settings belong to the user and are kept. While Open Terminal is uninstalled, the entry stays as it was. The dependency is declared while the entry exists and is enabled in Open WebUI.
+
+**Published keys are read from a dependency's `public` volume,** mounted afresh on each read, so a reinstalled dependency's new key replaces the old one.
 
 **Ownership is decided per array entry, not per setting.** Open WebUI keeps all OpenAI-compatible providers in one list, mixing this package's entries with any you add by hand — and several backends share the same bridge host, differing only by port, so nothing about a URL identifies it. `managedBackendUrls` is what attributes each one. An entry the package has no record for is claimed only if it already matches the resolved address, so an older install starts healing from the next Configure Backends run rather than having a guess imposed on it.
 
@@ -134,7 +139,7 @@ No credential is shown. **The first account created in the web UI becomes the ad
 
 ## Actions
 
-Five actions, all available whether or not the service is running.
+Six actions, all available whether or not the service is running.
 
 ### Configure Backends
 
@@ -144,6 +149,17 @@ Selects which LLM backends Open WebUI connects to — the installed StartOS ones
 - **Cost:** seconds, then a restart.
 - **Repeat safety:** idempotent. Deselecting a backend removes this package's entry for it; providers you added yourself are left alone.
 - **Keys are handled per backend.** Some publish a credential the package can read; others get a non-empty placeholder, because Open WebUI rejects an empty key field — replace it if the provider needs a real one. A backend that publishes its key but hasn't generated one yet (Strata, before its **API Key** action runs) fails the action with a message naming that action, rather than being connected with an empty key.
+
+### Configure Open Terminal
+
+Connects the Open Terminal service on this server, and any Open Terminal server elsewhere, as machines in Open WebUI.
+
+- **When to run it:** to give models a machine to work on, or when a user added a remote Open Terminal server's address or key wrongly.
+- **What it changes:** `machines.connections` in `webui.db`, and through it the `open-terminal` dependency. The form lists every `http(s)` machine, including ones added in Open WebUI's own settings; machines Open WebUI installed itself over SSH or locally are left alone and not shown.
+- **Access:** a machine it adds is usable by Open WebUI admins only, which is upstream's behavior for a connection with no access grants. Admins open it to others in Open WebUI under **Settings → Integrations**.
+- **Cost:** seconds, then a restart.
+- **Repeat safety:** idempotent. Editing a listed machine keeps the settings the form doesn't show, its access grants included. Turning the switch off, or deleting a row, removes that machine with those settings; files in its workspaces are not touched.
+- **Failure:** it refuses to connect this server's Open Terminal when its address or key can't be read, which means it isn't installed or is too old. It does not test remote addresses.
 
 ### Reconnect SearXNG
 
@@ -211,7 +227,7 @@ The two minutes of grace covers the model load. A failure after that is the app 
 
 ## Backups and Restore
 
-Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` — except the `<package>-public` directories under `startos`, where other services' published credentials are mounted, and the model and speech caches under `cache/`. No dump step.
+Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` — except the `*-public` directories under `startos`, where other services' published credentials are mounted, and the model and speech caches under `cache/`. No dump step.
 
 - **Included:** `webui.db` with every account, chat, and setting; uploaded documents and the vector store; and `store.json` with the session secret and the ownership records.
 - **Skipped during backup and restore:** the embedding and Whisper model caches, the tiktoken cache, and temporary speech and transcription files. Backing up again to the same target removes copies an older backup left there.
@@ -221,12 +237,13 @@ Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` —
 
 1. **Environment variables cannot change a setting after the first launch.** Upstream reads PersistentConfig keys from the environment only while no row exists, which is why this package writes to `webui.db`.
 2. **Both backend types start disabled** and the provider list starts empty, unlike upstream.
-3. **A setting you change by hand is never overwritten** — the package raises a task instead.
+3. **A setting you change by hand is never overwritten** — the package raises a task instead. The exception is the address and key of this server's Open Terminal, which are re-asserted on every start while it is connected.
 4. **Community sharing starts off.** The version-update check and admin analytics are disabled.
 5. **The Runtimes installer is disabled** for local and SSH targets. StartOS does not supervise Open WebUI-managed runtimes. Files a local runtime writes outside the data volume do not survive container replacement.
 6. **The first account created is the administrator**, and no credential is generated for you.
-7. **Web search requires SearXNG installed and enabled** in Open WebUI's own admin panel; installing it is not enough on its own.
-8. **No riscv64 build.** x86_64 and aarch64 only.
+7. **Remote Open Terminal servers need a certificate Open WebUI trusts** when their address is `https`. An address of another StartOS server signed by that server's own Root CA is refused.
+8. **Web search requires SearXNG installed and enabled** in Open WebUI's own admin panel; installing it is not enough on its own.
+9. **No riscv64 build.** x86_64 and aarch64 only.
 
 ---
 
@@ -254,17 +271,19 @@ startos_managed_env_vars:
   - ENABLE_ADMIN_ANALYTICS
   - WEBUI_SESSION_COOKIE_SECURE
   - ENABLE_RUNTIMES
-dependencies: # all optional; a backend is declared only while selected in Configure Backends, searxng never
+dependencies: # all optional; a backend or open-terminal is declared only while connected through its action, searxng never
   - ollama
   - vllm
   - llama-cpp
   - strata
   - maple-proxy
+  - open-terminal
   - searxng
 interfaces:
   ui: { type: ui, port: 8080 }
 actions:
   - configure-backends
+  - configure-open-terminal
   - reconnect-searxng
   - memory-settings
   - reset-password

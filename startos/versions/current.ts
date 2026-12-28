@@ -5,35 +5,35 @@ export const current = VersionInfo.of({
   releaseNotes: {
     en_US: `**New**
 
-- Give your models a computer: the new **Configure Open Terminal** action connects Open WebUI to the Open Terminal service on this server, or to Open Terminal servers elsewhere. Your models can then run commands, work with files, browse the web and use a desktop
+- Give your models a computer: install the Open Terminal service on this server and Open WebUI connects to it by itself. Your models can then run commands, work with files, browse the web and use a desktop
 
 **Fixes**
 
 - If you reinstall a connected service such as vLLM, llama.cpp or SearXNG, Open WebUI now picks up its new API key instead of failing to connect`,
     es_ES: `**Novedades**
 
-- Dales un ordenador a tus modelos: la nueva acción **Configurar Open Terminal** conecta Open WebUI al servicio Open Terminal de este servidor o a servidores de Open Terminal en otros lugares. Así tus modelos pueden ejecutar comandos, trabajar con archivos, navegar por la web y usar un escritorio
+- Dales un ordenador a tus modelos: instala el servicio Open Terminal en este servidor y Open WebUI se conecta a él por sí solo. Así tus modelos pueden ejecutar comandos, trabajar con archivos, navegar por la web y usar un escritorio
 
 **Correcciones**
 
 - Si reinstalas un servicio conectado como vLLM, llama.cpp o SearXNG, Open WebUI ahora obtiene su nueva clave de API en lugar de no poder conectarse`,
     de_DE: `**Neu**
 
-- Gib deinen Modellen einen Computer: Die neue Aktion **Open Terminal konfigurieren** verbindet Open WebUI mit dem Open-Terminal-Dienst auf diesem Server oder mit Open-Terminal-Servern an anderen Orten. Deine Modelle können dann Befehle ausführen, mit Dateien arbeiten, im Web surfen und einen Desktop bedienen
+- Gib deinen Modellen einen Computer: Installiere den Dienst Open Terminal auf diesem Server, und Open WebUI verbindet sich von selbst damit. Deine Modelle können dann Befehle ausführen, mit Dateien arbeiten, im Web surfen und einen Desktop bedienen
 
 **Fehlerbehebungen**
 
 - Wenn du einen verbundenen Dienst wie vLLM, llama.cpp oder SearXNG neu installierst, übernimmt Open WebUI jetzt dessen neuen API-Schlüssel, statt keine Verbindung mehr herstellen zu können`,
     pl_PL: `**Nowości**
 
-- Daj swoim modelom komputer: nowa akcja **Konfiguruj Open Terminal** łączy Open WebUI z usługą Open Terminal na tym serwerze lub z serwerami Open Terminal w innych miejscach. Modele mogą wtedy uruchamiać polecenia, pracować z plikami, przeglądać internet i korzystać z pulpitu
+- Daj swoim modelom komputer: zainstaluj usługę Open Terminal na tym serwerze, a Open WebUI połączy się z nią samodzielnie. Modele mogą wtedy uruchamiać polecenia, pracować z plikami, przeglądać internet i korzystać z pulpitu
 
 **Poprawki**
 
 - Po ponownej instalacji połączonej usługi, takiej jak vLLM, llama.cpp lub SearXNG, Open WebUI pobiera teraz jej nowy klucz API, zamiast tracić połączenie`,
     fr_FR: `**Nouveautés**
 
-- Donnez un ordinateur à vos modèles : la nouvelle action **Configurer Open Terminal** connecte Open WebUI au service Open Terminal de ce serveur, ou à des serveurs Open Terminal situés ailleurs. Vos modèles peuvent alors exécuter des commandes, travailler sur des fichiers, naviguer sur le web et utiliser un bureau
+- Donnez un ordinateur à vos modèles : installez le service Open Terminal sur ce serveur et Open WebUI s'y connecte de lui-même. Vos modèles peuvent alors exécuter des commandes, travailler sur des fichiers, naviguer sur le web et utiliser un bureau
 
 **Corrections**
 

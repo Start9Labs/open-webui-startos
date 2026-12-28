@@ -1,7 +1,7 @@
 import { T } from '@start9labs/start-sdk'
 import { sdk } from './sdk'
 import { KNOWN_BY_ID, resolveBaseUrls } from './backends'
-import { machinesConfig, OPEN_TERMINAL_PACKAGE_ID } from './machines'
+import { OPEN_TERMINAL_PACKAGE_ID, usesOpenTerminal } from './machines'
 import { webuiConfig } from './webuiConfig'
 
 const depOllamaDescription = {
@@ -84,15 +84,15 @@ const depSearxngDescription = {
 
 const depOpenTerminalDescription = {
   en_US:
-    'Optional: a computer your models can run commands and work with files on. Connect it via the Configure Open Terminal action.',
+    'Optional: a computer your models can run commands and work with files on. Open WebUI connects to it by itself once it is installed.',
   es_ES:
-    'Opcional: un ordenador en el que tus modelos ejecutan comandos y trabajan con archivos. Conéctalo mediante la acción Configurar Open Terminal.',
+    'Opcional: un ordenador en el que tus modelos ejecutan comandos y trabajan con archivos. Open WebUI se conecta a él por sí solo una vez instalado.',
   de_DE:
-    'Optional: ein Computer, auf dem deine Modelle Befehle ausführen und mit Dateien arbeiten. Über die Aktion „Open Terminal konfigurieren“ verbinden.',
+    'Optional: ein Computer, auf dem deine Modelle Befehle ausführen und mit Dateien arbeiten. Open WebUI verbindet sich nach der Installation von selbst damit.',
   pl_PL:
-    'Opcjonalnie: komputer, na którym Twoje modele uruchamiają polecenia i pracują z plikami. Połącz w akcji Konfiguruj Open Terminal.',
+    'Opcjonalnie: komputer, na którym Twoje modele uruchamiają polecenia i pracują z plikami. Po zainstalowaniu Open WebUI łączy się z nim samodzielnie.',
   fr_FR:
-    "Optionnel : un ordinateur où vos modèles exécutent des commandes et travaillent sur des fichiers. Connectez-le via l'action Configurer Open Terminal.",
+    "Optionnel : un ordinateur où vos modèles exécutent des commandes et travaillent sur des fichiers. Open WebUI s'y connecte de lui-même une fois installé.",
 }
 
 // Enabled while Open WebUI's own config points at the backend's bridge address.
@@ -165,8 +165,7 @@ export const dependencies = sdk.Dependencies.of()
       versionRange: '>=0.19.4:0',
       kind: 'running',
       healthChecks: ['primary'],
-      enabled: async ({ effects }) =>
-        (await machinesConfig.read(effects).const()).onServerConnected,
+      enabled: ({ effects }) => usesOpenTerminal(effects),
     }),
   )
   .addDependency(

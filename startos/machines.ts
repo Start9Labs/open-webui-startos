@@ -131,21 +131,24 @@ export function relayOpenTerminal(
 ): Promise<null> {
   const { hostname, port } = new URL(`http://${address}`)
   const sockets = new Set<net.Socket>()
-  const server = net.createServer((client) => {
-    const upstream = net.connect(Number(port), hostname)
-    for (const [socket, peer] of [
-      [client, upstream],
-      [upstream, client],
-    ]) {
+  const server = net.createServer({ allowHalfOpen: true }, (client) => {
+    const upstream = net.connect({
+      host: hostname,
+      port: Number(port),
+      allowHalfOpen: true,
+    })
+    const destroyPair = () => {
+      client.destroy()
+      upstream.destroy()
+    }
+    for (const socket of [client, upstream]) {
       sockets.add(socket)
       socket.setNoDelay(true)
-      socket.pipe(peer)
-      socket.on('error', () => socket.destroy())
-      socket.on('close', () => {
-        sockets.delete(socket)
-        peer.destroy()
-      })
+      socket.once('error', destroyPair)
+      socket.once('close', () => sockets.delete(socket))
     }
+    // Orderly EOF lets each destination flush its pending writes.
+    client.pipe(upstream).pipe(client)
   })
   return new Promise((resolve, reject) => {
     server.on('error', reject)

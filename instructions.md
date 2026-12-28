@@ -8,7 +8,7 @@
 
 - A **Web UI** interface for chatting with large language models, managing conversations, uploading documents for RAG, and administering users.
 - Pluggable LLM backends: Open WebUI **auto-detects** compatible StartOS AI services installed alongside it — [Ollama](https://github.com/Start9Labs/ollama-startos), [vLLM](https://github.com/Start9Labs/vllm-startos), [llama.cpp](https://github.com/Start9Labs/llama-cpp-startos), [Strata](https://github.com/Start9-Community/strata-startos), and [Maple Proxy](https://github.com/Start9-Community/maple-proxy-startos) — and wires them up from the **Configure Backends** action, plus any number of external OpenAI-compatible endpoints you add yourself (OpenAI, OpenRouter, etc.).
-- An optional computer for your models: install [Open Terminal](https://github.com/Start9Labs/open-terminal-startos), and Open WebUI connects to it by itself. Your models can then run commands, work with files, browse the web and use a desktop, in a separate workspace for each user.
+- An optional computer for your models: install [Open Terminal](https://github.com/Start9Labs/open-terminal-startos), and Open WebUI connects to it by itself. Your models can then run commands, work with files, browse the web and use a desktop, in workspaces organized by user ID.
 - Optional self-hosted web search via [SearXNG](https://github.com/Start9Labs/searxng-startos), wired up for you so Open WebUI's web-search toggle works without entering a URL — whichever of the two you installed first.
 - An admin password reset action so you can recover the first admin account if you lose the credentials.
 
@@ -47,7 +47,7 @@ If both the password and authenticator are lost, run **Reset Admin Password firs
 
 Open Terminal on this server appears in Open WebUI under **Settings → Integrations**, in **Machines**. Its address and API key are kept up to date for you, so leave those alone. To stop using it, turn it off there. If you delete it instead, it comes back the next time Open WebUI starts.
 
-Only admins can use it at first. To let others in, edit the machine and choose who has access. Give access only to people you trust: whoever has it can run commands, and the separate workspaces are for tidiness, not protection from each other.
+Only admins can use it at first. To let others in, edit the machine and choose who has access. Give access only to people you trust: whoever has it can run commands, and workspaces do not protect users' files from each other.
 
 You can add Open Terminal servers running somewhere else in the same place, with their address and API key. An `https` address needs a certificate from a public authority, so for Open Terminal on another StartOS server, use a public domain with a Let's Encrypt certificate.
 

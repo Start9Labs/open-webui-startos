@@ -9,6 +9,7 @@ import {
   SEARXNG_QUERY_URL_KEY,
   syncBackendState,
 } from './managedConfig'
+import { RELAY_PORT, relayOpenTerminal, syncOpenTerminal } from './machines'
 import { reconnectSearxng } from './actions/reconnectSearxng'
 
 export const main = sdk.setupMain(async ({ effects }) => {
@@ -25,6 +26,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // install/uninstall/port-change heals with a single main restart, and a plain
   // dependency update (assigned port unchanged) never restarts.
   await syncBackendState(effects, await resolveBaseUrls(effects, 'const'))
+
+  const openTerminal = await syncOpenTerminal(effects)
 
   // Re-assert the config values whose correct setting can change under the
   // user. `.const()` on the dependency addresses is what makes this reactive:
@@ -57,32 +60,50 @@ export const main = sdk.setupMain(async ({ effects }) => {
     )
   }
 
-  return sdk.Daemons.of(effects).addDaemon('primary', {
-    subcontainer: sdk.SubContainer.of(
-      effects,
-      { imageId: 'open-webui' },
-      mainMounts,
-      'open-webui-sub',
-    ),
-    exec: {
-      command: sdk.useEntrypoint(),
-      env: daemonEnv(WEBUI_SECRET_KEY, await getUiOrigins(effects)),
-    },
-    ready: {
-      display: i18n('Web Interface'),
-      gracePeriod: 120000,
-      // uvicorn binds the socket before the FastAPI app finishes lifespan startup; /health flips only when the app is actually serving.
-      fn: (signal) =>
-        sdk.healthCheck.checkWebUrl(
-          effects,
-          `http://localhost:${uiPort}/health`,
-          {
-            signal,
-            successMessage: i18n('The web interface is ready'),
-            errorMessage: i18n('The web interface is not ready'),
-          },
-        ),
-    },
-    requires: [],
-  })
+  return sdk.Daemons.of(effects)
+    .addDaemon('primary', {
+      subcontainer: sdk.SubContainer.of(
+        effects,
+        { imageId: 'open-webui' },
+        mainMounts,
+        'open-webui-sub',
+      ),
+      exec: {
+        command: sdk.useEntrypoint(),
+        env: daemonEnv(WEBUI_SECRET_KEY, await getUiOrigins(effects)),
+      },
+      ready: {
+        display: i18n('Web Interface'),
+        gracePeriod: 120000,
+        // uvicorn binds the socket before the FastAPI app finishes lifespan startup; /health flips only when the app is actually serving.
+        fn: (signal) =>
+          sdk.healthCheck.checkWebUrl(
+            effects,
+            `http://localhost:${uiPort}/health`,
+            {
+              signal,
+              successMessage: i18n('The web interface is ready'),
+              errorMessage: i18n('The web interface is not ready'),
+            },
+          ),
+      },
+      requires: [],
+    })
+    .addDaemon('open-terminal-relay', () =>
+      openTerminal
+        ? {
+            subcontainer: null,
+            exec: { fn: (_, abort) => relayOpenTerminal(openTerminal, abort) },
+            ready: {
+              display: null,
+              fn: () =>
+                sdk.healthCheck.checkPortListening(effects, RELAY_PORT, {
+                  successMessage: 'listening',
+                  errorMessage: 'not listening',
+                }),
+            },
+            requires: [],
+          }
+        : null,
+    )
 })

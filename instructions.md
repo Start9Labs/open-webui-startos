@@ -8,6 +8,7 @@
 
 - A **Web UI** interface for chatting with large language models, managing conversations, uploading documents for RAG, and administering users.
 - Pluggable LLM backends: Open WebUI **auto-detects** compatible StartOS AI services installed alongside it — [Ollama](https://github.com/Start9Labs/ollama-startos), [vLLM](https://github.com/Start9Labs/vllm-startos), [llama.cpp](https://github.com/Start9Labs/llama-cpp-startos), [Strata](https://github.com/Start9-Community/strata-startos), and [Maple Proxy](https://github.com/Start9-Community/maple-proxy-startos) — and wires them up from the **Configure Backends** action, plus any number of external OpenAI-compatible endpoints you add yourself (OpenAI, OpenRouter, etc.).
+- An optional computer for your models: install [Open Terminal](https://github.com/Start9Labs/open-terminal-startos), and Open WebUI connects to it by itself. Your models can then run commands, work with files, browse the web and use a desktop, in workspaces organized by user ID.
 - Optional self-hosted web search via [SearXNG](https://github.com/Start9Labs/searxng-startos), wired up for you so Open WebUI's web-search toggle works without entering a URL — whichever of the two you installed first.
 - An admin password reset action so you can recover the first admin account if you lose the credentials.
 
@@ -20,13 +21,15 @@ Installing takes a few minutes: StartOS starts Open WebUI once during install so
 3. Run the **Configure Backends** action:
    - Under **Connect detected services**, check the StartOS AI services you want to use. Their internal URL is filled in automatically, along with the API key wherever Open WebUI can read it (Ollama needs none over the internal network; vLLM, llama.cpp, and Strata publish theirs). Maple Proxy gets a placeholder key, which works when your Maple API key is saved in Maple Proxy; otherwise replace it with your key in Open WebUI's admin settings, under **Connections**.
    - Under **OpenAI-Compatible Providers**, add a row for each external endpoint: a base URL (e.g. `https://api.openai.com/v1`) and an optional API key.
-4. (Optional) To enable web search, install **SearXNG**, then in Open WebUI open **Settings → Web Search** (under the **Admin** section) and turn web search on. The engine and query URL are filled in for you.
+4. (Optional) To enable web search, install **SearXNG**, then in Open WebUI open **Settings → Web Search** and turn web search on. The engine and query URL are filled in for you.
+
+5. (Optional) To give your models a computer, install and start **Open Terminal**. Open WebUI restarts and connects to it. Then, in a chat, click the cloud icon below the message box and choose **Open Terminal**.
 
 ## Using Open WebUI
 
 ### Web UI
 
-The **Web UI** is where users sign in, chat with models, upload documents, and where the admin manages users from the **Admin Panel** and global settings from the **Admin** section of **Settings**.
+The **Web UI** is where users sign in, chat with models, upload documents, and where the admin manages users and server-wide settings under **Settings**.
 
 Use an **HTTPS** address from the **Web UI** interface to sign in. If StartOS signed the certificate, [trust your server's Root CA](https://docs.start9.com/start-os/trust-ca.html) on the device you use to sign in.
 
@@ -36,9 +39,17 @@ The **Runtimes** installer in Open WebUI is unavailable on StartOS, including in
 
 ### Two-factor sign-in
 
-An administrator can require an authenticator app under **Settings → Authentication** in the **Admin** section. Keep the single-use recovery codes somewhere safe. If the first admin loses both the authenticator and those codes, use **Reset Admin Two-Factor Authentication** on StartOS, sign in with the password, redeem the returned token within 30 minutes, and enroll a new authenticator.
+An administrator can require an authenticator app under **Settings → Authentication**. Keep the single-use recovery codes somewhere safe. If the first admin loses both the authenticator and those codes, use **Reset Admin Two-Factor Authentication** on StartOS, sign in with the password, redeem the returned token within 30 minutes, and enroll a new authenticator.
 
 If both the password and authenticator are lost, run **Reset Admin Password first**, then recover two-factor authentication. Resetting the password invalidates any two-factor recovery token issued earlier. Other users should contact their administrator for account recovery.
+
+### Open Terminal
+
+Open Terminal on this server appears in Open WebUI under **Settings → Integrations**, in **Machines**. Its address and API key are kept up to date for you, so leave those alone. To stop using it, turn it off there. If you delete it instead, it comes back when Open WebUI next starts with Open Terminal available.
+
+Only admins can use it at first. To let others in, edit the machine and choose who has access. Give access only to people you trust: whoever has it can run commands, and workspaces do not protect users' files from each other.
+
+You can add Open Terminal servers running somewhere else in the same place, with their address and API key. An `https` address needs a certificate from a public authority, so for Open Terminal on another StartOS server, use a public domain with a Let's Encrypt certificate.
 
 ### Actions
 

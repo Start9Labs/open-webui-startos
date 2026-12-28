@@ -303,21 +303,19 @@ function deriveView(
 // read on every commit (which can be many per second under load).
 const POLL_INTERVAL_MS = 3000
 
-class WebuiConfigWatchable extends utils.Watchable<BackendsView> {
+class WebuiConfigWatchable<View> extends utils.Watchable<View> {
   protected readonly label = 'webuiConfig'
 
   constructor(
     effects: T.Effects,
-    private readonly resolvedBaseUrls: ResolvedBaseUrls,
+    private readonly keys: string[],
+    private readonly derive: (raw: ConfigMap) => View,
   ) {
     super(effects)
   }
 
-  protected async fetch(): Promise<BackendsView> {
-    return deriveView(
-      await readConfig(this.effects, BACKEND_KEYS),
-      this.resolvedBaseUrls,
-    )
+  protected async fetch(): Promise<View> {
+    return this.derive(await readConfig(this.effects, this.keys))
   }
 
   /**
@@ -341,9 +339,7 @@ class WebuiConfigWatchable extends utils.Watchable<BackendsView> {
     return max
   }
 
-  protected async *produce(
-    abort: AbortSignal,
-  ): AsyncGenerator<BackendsView, void> {
+  protected async *produce(abort: AbortSignal): AsyncGenerator<View, void> {
     let lastMtime = await this.dbMtime()
     yield await this.fetch()
 
@@ -373,11 +369,16 @@ class WebuiConfigWatchable extends utils.Watchable<BackendsView> {
   }
 }
 
+/** A reader over a view of the named config keys. */
+export const watchConfig = <View>(
+  effects: T.Effects,
+  keys: string[],
+  derive: (raw: ConfigMap) => View,
+) => new WebuiConfigWatchable(effects, keys, derive)
+
 export const webuiConfig = {
-  read(
-    effects: T.Effects,
-    resolvedBaseUrls: ResolvedBaseUrls,
-  ): WebuiConfigWatchable {
-    return new WebuiConfigWatchable(effects, resolvedBaseUrls)
-  },
+  read: (effects: T.Effects, resolvedBaseUrls: ResolvedBaseUrls) =>
+    watchConfig(effects, BACKEND_KEYS, (raw) =>
+      deriveView(raw, resolvedBaseUrls),
+    ),
 }

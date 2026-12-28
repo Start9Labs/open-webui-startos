@@ -79,6 +79,9 @@ const newOnServer = (at: { url: string; key: string }): Connection => ({
 /**
  * Call before starting Open WebUI. An unavailable Open Terminal keeps its
  * machine settings but exposes neither its last URL nor its last key.
+ *
+ * Open WebUI's settings page saves its whole machine list, so a tab left open
+ * across a change writes the old URL and key back. That re-runs the caller.
  */
 export async function syncOpenTerminal(effects: T.Effects): Promise<void> {
   const address = await openTerminalAddress(effects)
@@ -88,14 +91,19 @@ export async function syncOpenTerminal(effects: T.Effects): Promise<void> {
   if (address && !key) {
     console.warn('Could not read the API key Open Terminal publishes')
   }
+  const live =
+    address && key ? { url: `http://${address}`, key } : { url: '', key: '' }
+  const isLive = (c: Connection) => c.url === live.url && c.key === live.key
+
   const { connections, onServer } = await readMachines(effects, (m) => m).once()
-  const endpoint = address && key ? { url: `http://${address}`, key } : null
-  if (!onServer && !endpoint) return
-  const at = endpoint ?? { url: '', key: '' }
-  if (onServer?.url === at.url && onServer.key === at.key) return
-  await writeConfig(effects, {
-    [CONNECTIONS_KEY]: onServer
-      ? connections.map((c) => (c === onServer ? { ...c, ...at } : c))
-      : [...connections, newOnServer(at)],
-  })
+  if (onServer ? !isLive(onServer) : live.url) {
+    await writeConfig(effects, {
+      [CONNECTIONS_KEY]: onServer
+        ? connections.map((c) => (c === onServer ? { ...c, ...live } : c))
+        : [...connections, newOnServer(live)],
+    })
+  }
+
+  // A deleted entry counts as unchanged: it returns at the next start.
+  await readMachines(effects, (m) => !m.onServer || isLive(m.onServer)).const()
 }

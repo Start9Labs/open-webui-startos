@@ -230,7 +230,7 @@ Both volumes are copied — `sdk.Backups.ofVolumes('open-webui', 'startos')` —
 
 1. **Environment variables cannot change a setting after the first launch.** Upstream reads PersistentConfig keys from the environment only while no row exists, which is why this package writes to `webui.db`.
 2. **Both backend types start disabled** and the provider list starts empty, unlike upstream.
-3. **The address and key of this server's Open Terminal are managed by StartOS.** Edits to those fields are overwritten on the next start.
+3. **The address and key of this server's Open Terminal are managed by StartOS.** Changing them in Open WebUI, or saving from a settings page that was open before they changed, restarts Open WebUI within seconds to put the current values back.
 4. **Community sharing starts off.** The version-update check and admin analytics are disabled.
 5. **The Runtimes installer is disabled** for local and SSH targets. StartOS does not supervise Open WebUI-managed runtimes. Files a local runtime writes outside the data volume do not survive container replacement.
 6. **The first account created is the administrator**, and no credential is generated for you.
